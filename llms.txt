@@ -7,6 +7,7 @@ Key facts (release 0.3, 9 December 2026):
 - On 1 October 2022, a Sentinel-2 image taken in the same hour as a reported leak at King Fahd Industrial Port, Yanbu, flagged 14.0% of nearby water with a near-infrared surface-film anomaly, against 4.7% five days earlier. Sentinel-1 radar on 30 September and 12 October showed no dark slick.
 - Green shore vegetation in Tarut Bay, mostly grey mangrove (Avicennia marina), grew from 2.86 km² in Oct–Dec 2019 to 5.42 km² in Oct–Dec 2026, and dense canopy from 1.22 to 3.24 km² (Sentinel-2, 10 m). The largest gains are on Tarut Island's north shore, Ras Tanura's south shore and the Safwa coast.
 - At six Saudi Red Sea mangrove sites (Yanbu, Rabigh, Al Lith, Al Qunfudhah, Jazan, Farasan Islands), green shore vegetation averaged 10.53 km² in Oct–Dec 2019–20 and 11.25 km² in 2025–26, within year-to-year tide noise. Rabigh's Khor Al-Kharrar is the clear gain: dense canopy rose from 0.62 to 0.88 km² (about +40%).
+- Between 2017–18 and 2025–26, about 15 km² of sea became land at five Saudi coastal projects (Sentinel-2 NDWI): 7.9 km² on the Dammam–Al Khobar coast, 4.8 km² at the Ras Al-Khair maritime complex, 1.6 km² at Shura Island and 0.8 km² on the Jeddah waterfront; Port of NEOM dug a new 1.15 km² basin.
 
 ## Data
 - [Flare sites, Eastern Province, 2025-2026 (CSV)](data/flare-sites-eastern-province-2025-2026.csv): site ID, area, latitude, longitude, detection share, first and last seen
@@ -14,6 +15,7 @@ Key facts (release 0.3, 9 December 2026):
 - [Monthly flare counts (CSV)](data/flare-monthly-counts-2025-2026.csv)
 - [Flare monitor, monthly since January 2025 (CSV)](data/flare-monitor-monthly.csv): per area per month, hot spots and published sites lit
 - [Flare monitor by site (CSV)](data/flare-monitor-sites.csv): whether each published flare site was lit each month
+- [Coastline change at five Saudi coastal projects, 2017-2026 (CSV)](data/coastal-change-2017-2026.csv): sea turned land and land turned sea by site and year
 - [Yanbu port surface anomaly, 2022 (CSV)](data/yanbu-port-2022-surface-anomaly.csv)
 - [Tarut Bay shore vegetation (mangroves), 2019-2026 (CSV)](data/tarut-bay-shore-vegetation-2019-2026.csv): area by year and shore, green and dense canopy
 - [Red Sea shore vegetation (mangroves), six sites, 2019-2026 (CSV)](data/red-sea-shore-vegetation-2019-2026.csv): area by year and site, with scene dates
@@ -24,12 +26,14 @@ Key facts (release 0.3, 9 December 2026):
 - [Case Study 02: Gas flares of the Eastern Province, 2025–2026](https://tayf.space/case-studies/eastern-province-gas-flares/)
 - [Case Study 03: Tarut Bay mangroves, 2019–2026](https://tayf.space/case-studies/tarut-bay-mangroves/)
 - [Case Study 04: Red Sea mangroves, 2019–2026: six Saudi coastal sites](https://tayf.space/case-studies/red-sea-mangroves/)
+- [Case Study 05: Land from the sea: five Saudi coastal projects, 2017–2026](https://tayf.space/case-studies/coastal-reclamation/)
 
 ## Methods
 - [Gas flare detection with Sentinel-2 SWIR](methods/flare-detection.md)
 - [Yanbu surface-film test](methods/yanbu-surface-film.md)
 - [Tarut Bay mangroves from Sentinel-2 NDVI](methods/tarut-bay-mangroves.md)
 - [Red Sea mangroves from Sentinel-2 NDVI](methods/red-sea-mangroves.md)
+- [Coastline change from Sentinel-2 NDWI](methods/coastal-reclamation.md)
 
 ## Optional
 - [Citation](CITATION.cff)

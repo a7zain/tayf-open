@@ -26,6 +26,8 @@ keywords:
   - Rabigh
   - Jazan
   - Farasan Islands
+  - land reclamation
+  - coastline change
   - Saudi Arabia
   - Eastern Province
   - remote sensing
@@ -40,3 +42,5 @@ abstract: >-
   Release 0.3 adds six Red Sea mangrove sites from Yanbu to the Farasan Islands (2019-2026):
   green shore 10.53 km2 (2019-20 mean) and 11.25 km2 (2025-26 mean), within tide noise,
   with a clear gain at Rabigh, Khor Al-Kharrar (dense canopy 0.62 to 0.88 km2).
+  It also adds coastline change at five Saudi coastal projects (2017-2026): about 15 km2 of sea
+  turned land, led by the Dammam-Al Khobar coast (7.9 km2) and Ras Al-Khair (4.8 km2).
