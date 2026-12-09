@@ -1,6 +1,6 @@
 # Tayf · طيف
 
-> Tayf is an independent Earth observation initiative based in Saudi Arabia. It measures the environmental footprint of industrial sites in Arabia (gas flaring, spills, vegetation and land change) from free satellite data, and publishes each result with its data, method and code. Author and founder: Ahmed Zainaddin. Data CC BY 4.0, code MIT.
+> Tayf is an independent Earth observation initiative based in Saudi Arabia. It measures the environmental footprint of industrial sites in Arabia (gas flaring, spills, vegetation and land change) from free satellite data, and publishes each result with its data, method and code. Author and founder: Ahmed Zainaddin. Cite as: Zainaddin, A. (2026). Tayf Open Data, release 0.2. Tayf. doi:10.5281/zenodo.25005857. Data CC BY 4.0, code MIT.
 
 Key facts (release 0.2, 8 December 2026):
 - From monthly Sentinel-2 short-wave infrared images (January 2025 to November 2026), Tayf found 23 persistent gas flare sites in Saudi Arabia's Eastern Province: 2 at Abqaiq, 4 at Ras Tanura and 17 in Jubail Industrial City, among 141 hot spots in total.

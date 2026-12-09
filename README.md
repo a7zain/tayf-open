@@ -2,7 +2,7 @@
 
 Tayf (طيف, "spectrum") is an independent Earth observation initiative based in Saudi Arabia. We measure the environmental footprint of industrial sites in Arabia from free satellite data and publish every result with its data, method and code, so anyone can check it.
 
-Website: https://tayf.space · Author: Ahmed Zainaddin · Last updated: 8 December 2026 · Release 0.2
+Website: https://tayf.space · DOI: [10.5281/zenodo.25005857](https://doi.org/10.5281/zenodo.25005857) · Author: Ahmed Zainaddin · Last updated: 8 December 2026 · Release 0.2
 
 ## Datasets
 
@@ -21,7 +21,7 @@ Website: https://tayf.space · Author: Ahmed Zainaddin · Last updated: 8 Decemb
 
 ## How to cite
 
-Zainaddin, A. (2026). *Tayf Open Data, release 0.2: gas flares of the Eastern Province (2025–2026), the Yanbu port surface anomaly (2022) and Tarut Bay mangroves (2019–2026).* Tayf. See [CITATION.cff](CITATION.cff).
+Zainaddin, A. (2026). *Tayf Open Data, release 0.2: gas flares of the Eastern Province (2025–2026), the Yanbu port surface anomaly (2022) and Tarut Bay mangroves (2019–2026).* Tayf. [doi:10.5281/zenodo.25005857](https://doi.org/10.5281/zenodo.25005857). See [CITATION.cff](CITATION.cff).
 
 ## Licence
 
