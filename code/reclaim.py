@@ -47,13 +47,15 @@ def composite(bbox, its, n=6, min_cover=0.9):
     seen = set(); shape = None; W = V = None; rgb = None; used = []
     for it in sorted(its, key=lambda i: i.properties["eo:cloud_cover"]):
         d = it.datetime.date()
-        if d in seen: continue
-        g = read(it.assets["green"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        if d in seen or not it.assets["green"].href.startswith("http"): continue   # skip requester-pays JP2 items
+        try: g = read(it.assets["green"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        except Exception as e: print("skip", it.id, str(e)[:80], flush=True); continue
         if shape is None and (g > 0).mean() < min_cover: continue   # first scene fixes the grid: must be full
         shape = g.shape
         if (g > 0).mean() < min_cover: continue
         seen.add(d)
-        nn = read(it.assets["nir"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        try: nn = read(it.assets["nir"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        except Exception as e: print("skip", it.id, str(e)[:80], flush=True); continue
         ok = (g > 0) & (nn > 0); wet = ok & ((g - nn) / (g + nn + 1e-6) > 0)
         W = wet.astype("u1") if W is None else W + wet; V = ok.astype("u1") if V is None else V + ok
         if rgb is None:
