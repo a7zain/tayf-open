@@ -19,13 +19,15 @@ DATA = "../data"
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
 
 def read_win(href, bbox, out_shape=None):
-    with rasterio.open(href, opener=fs.open) as src:
-        b = transform_bounds("EPSG:4326", src.crs, *bbox); w = from_bounds(*b, src.transform)
-        kw = dict(window=w, boundless=True, fill_value=0)
-        if out_shape: kw["out_shape"] = out_shape
-        a = src.read(1, **kw); T = src.window_transform(w)
-        if out_shape: T = T * T.scale(w.width / out_shape[1], w.height / out_shape[0])
-        return a, T, src.crs
+    src = rasterio.open(href, opener=fs.open)   # no context manager: closing fsspec-backed files can raise (see rio_range.py)
+    b = transform_bounds("EPSG:4326", src.crs, *bbox); w = from_bounds(*b, src.transform)
+    kw = dict(window=w, boundless=True, fill_value=0)
+    if out_shape: kw["out_shape"] = out_shape
+    a = src.read(1, **kw); T = src.window_transform(w); crs = src.crs
+    if out_shape: T = T * T.scale(w.width / out_shape[1], w.height / out_shape[0])
+    try: src.close()
+    except Exception: pass
+    return a, T, crs
 
 def dist_m(lat1, lon1, lat2, lon2):
     return math.hypot((lat1 - lat2) * 111320, (lon1 - lon2) * 111320 * math.cos(math.radians(lat1)))
