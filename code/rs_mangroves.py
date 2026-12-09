@@ -29,9 +29,14 @@ def pick(bbox, y, n=5):
     return by
 
 def choose_tile(bbox):
-    a, b = pick(bbox, 2019), pick(bbox, 2026)
-    score = {t: min(len(a.get(t, [])), len(b.get(t, []))) - 0.05 * np.mean([i.properties.get("s2:nodata_pixel_percentage", 0) for i in a.get(t, []) + b.get(t, [])] or [100])
-             for t in set(a) | set(b)}
+    """The tile whose footprint covers most of the box, then the one with the most clear dates."""
+    from shapely.geometry import shape, box
+    B = box(*bbox); a, b = pick(bbox, 2019), pick(bbox, 2026); score = {}
+    for t in set(a) | set(b):
+        its = a.get(t, []) + b.get(t, [])
+        cov = max(shape(i.geometry).intersection(B).area / B.area for i in its)
+        score[t] = (round(cov, 2), min(len(a.get(t, [])), len(b.get(t, []))))
+    print("tiles", score, flush=True)
     return max(score, key=score.get)
 
 def composite(bbox, tile, y, n=5):
@@ -62,6 +67,8 @@ def shore_green(c, sea):
     allnd = np.nan_to_num(c["ndvi_all"].astype("f4"))
     green = (c["ndvi_med"] > 0.3) & ((allnd > 0.3).mean(0) >= 0.6) & ~sea
     green &= ndimage.binary_dilation(sea, iterations=100)
+    ponds = (np.nan_to_num(c["water"]) >= 0.5) & ~sea          # salt pans and aquaculture ponds: small, non-sea water
+    green &= ~ndimage.binary_dilation(ponds, iterations=3)     # algae on pond banks is not mangrove
     green = ndimage.binary_opening(green, np.ones((2, 2)))
     shore = ndimage.binary_dilation(sea, iterations=30)
     lab, n = ndimage.label(green, np.ones((3, 3)))

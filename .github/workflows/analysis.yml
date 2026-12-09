@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy scipy rasterio fsspec aiohttp pystac-client matplotlib pillow
+      - run: pip install numpy scipy rasterio fsspec aiohttp pystac-client matplotlib pillow shapely
       - name: Flare scan, one test month
         if: inputs.job == 'flare-test'
         working-directory: code
