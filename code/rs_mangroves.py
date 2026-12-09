@@ -35,19 +35,23 @@ def choose_tile(bbox):
     return max(score, key=score.get)
 
 def composite(bbox, tile, y, n=5):
+    """Low-memory composite: per scene keep NDVI (float16) and a water flag; RGB from the clearest scene only."""
     its = sorted(pick(bbox, y).get(tile, []), key=lambda i: i.properties["eo:cloud_cover"])[:n]
-    shape = None; G = []; R = []; N = []
-    for it in its:
-        g = read(it.assets["green"].href, bbox, out_shape=shape)[0].astype("f4"); shape = g.shape
-        r = read(it.assets["red"].href, bbox, out_shape=shape)[0].astype("f4")
-        nn = read(it.assets["nir"].href, bbox, out_shape=shape)[0].astype("f4")
-        for arr, L in ((g, G), (r, R), (nn, N)): L.append(np.where(arr > 0, arr * 1e-4, np.nan))
-    G, R, N = map(np.stack, (G, R, N)); S = N + R
-    nd = np.where(S > 0.02, (N - R) / np.where(S > 0.02, S, 1), np.nan)
-    ndwi = (G - N) / (G + N + 1e-6)
-    return dict(dates=[i.datetime.date().isoformat() for i in its], ndvi_med=np.nanmedian(nd, 0), ndvi_all=nd,
-                water=np.nanmean(np.where(np.isfinite(ndwi), ndwi > 0, np.nan), 0),
-                rgb=np.dstack([np.nanmedian(R, 0), np.nanmedian(G, 0), np.nanmedian(N, 0)]))
+    shape = None; ND = []; W = None; V = None; rgb = None
+    for k, it in enumerate(its):
+        g = read(it.assets["green"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4; shape = g.shape
+        r = read(it.assets["red"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        nn = read(it.assets["nir"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        ok = (g > 0) & (r > 0) & (nn > 0); S = nn + r
+        nd = np.where(ok & (S > 0.02), (nn - r) / np.where(S > 0.02, S, 1), np.nan).astype("f2")
+        wet = ok & ((g - nn) / (g + nn + 1e-6) > 0)
+        W = wet.astype("u1") if W is None else W + wet; V = ok.astype("u1") if V is None else V + ok
+        ND.append(nd)
+        if k == 0: rgb = np.dstack([r, g, nn]).astype("f2")
+        del g, r, nn, S, ok, wet
+    ND = np.stack(ND)
+    return dict(dates=[i.datetime.date().isoformat() for i in its], ndvi_med=np.nanmedian(ND.astype("f4"), 0), ndvi_all=ND,
+                water=np.where(V > 0, W / np.maximum(V, 1), np.nan), rgb=rgb.astype("f4"))
 
 def sea_of(wf):
     water = wf >= 0.5; lab, n = ndimage.label(water)
@@ -55,7 +59,7 @@ def sea_of(wf):
     return np.isin(lab, 1 + np.where(sizes >= 20000)[0])
 
 def shore_green(c, sea):
-    allnd = np.nan_to_num(c["ndvi_all"])
+    allnd = np.nan_to_num(c["ndvi_all"].astype("f4"))
     green = (c["ndvi_med"] > 0.3) & ((allnd > 0.3).mean(0) >= 0.6) & ~sea
     green &= ndimage.binary_dilation(sea, iterations=100)
     green = ndimage.binary_opening(green, np.ones((2, 2)))
@@ -74,7 +78,7 @@ def run_site(name, bbox, years):
     out = dict(site=name, bbox=bbox, tile=tile, zone_km2=round(zone.sum() / 1e4, 3), years={})
     veg = {}
     for y in years:
-        a = np.nan_to_num(C[y]["ndvi_all"]); nd = C[y]["ndvi_med"]
+        a = np.nan_to_num(C[y]["ndvi_all"].astype("f4")); nd = C[y]["ndvi_med"]
         v = zone & (nd > 0.3) & ((a > 0.3).mean(0) >= 0.6); veg[y] = v
         out["years"][y] = dict(scenes=C[y]["dates"], veg_km2=round(v.sum() / 1e4, 3), dense_km2=round((v & (nd > 0.45)).sum() / 1e4, 3))
     # quick-look: false colour of the last year with green-shore outline
@@ -94,6 +98,8 @@ def run_site(name, bbox, years):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "scout"
     years = [2026] if mode == "scout" else [2019, 2026]
-    with ThreadPoolExecutor(3) as ex:
-        res = list(ex.map(lambda kv: run_site(kv[0], kv[1], years), SITES.items()))
-    json.dump(res, open(f"rs_{mode}.json", "w"), indent=1)
+    res = []
+    for name, bbox in SITES.items():   # one site at a time keeps memory under the runner's 7 GB
+        try: res.append(run_site(name, bbox, years))
+        except Exception as e: res.append(dict(site=name, error=repr(e))); print(name, "failed:", e, flush=True)
+        json.dump(res, open(f"rs_{mode}.json", "w"), indent=1)
