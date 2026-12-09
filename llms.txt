@@ -12,6 +12,8 @@ Key facts (release 0.3, 9 December 2026):
 - [Flare sites, Eastern Province, 2025-2026 (CSV)](data/flare-sites-eastern-province-2025-2026.csv): site ID, area, latitude, longitude, detection share, first and last seen
 - [Flare sites (GeoJSON)](data/flare-sites-eastern-province-2025-2026.geojson)
 - [Monthly flare counts (CSV)](data/flare-monthly-counts-2025-2026.csv)
+- [Flare monitor, monthly since January 2025 (CSV)](data/flare-monitor-monthly.csv): per area per month, hot spots and published sites lit
+- [Flare monitor by site (CSV)](data/flare-monitor-sites.csv): whether each published flare site was lit each month
 - [Yanbu port surface anomaly, 2022 (CSV)](data/yanbu-port-2022-surface-anomaly.csv)
 - [Tarut Bay shore vegetation (mangroves), 2019-2026 (CSV)](data/tarut-bay-shore-vegetation-2019-2026.csv): area by year and shore, green and dense canopy
 - [Red Sea shore vegetation (mangroves), six sites, 2019-2026 (CSV)](data/red-sea-shore-vegetation-2019-2026.csv): area by year and site, with scene dates
