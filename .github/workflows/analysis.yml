@@ -1,0 +1,40 @@
+# Runs Tayf analysis scripts on GitHub's machines, which can reach the
+# Earth Search catalogue and the Sentinel-2 bucket, and uploads the results.
+name: analysis
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which analysis to run"
+        type: choice
+        options: [flare-test, flare-full]
+        default: flare-test
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy rasterio fsspec aiohttp pystac-client matplotlib pillow
+      - name: Flare scan, one test month
+        if: inputs.job == 'flare-test'
+        working-directory: code
+        run: python flare_scan.py test
+      - name: Flare scan, full period
+        if: inputs.job == 'flare-full'
+        working-directory: code
+        run: python flare_scan.py full
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ inputs.job }}
+          path: |
+            code/*.json
+            code/*.csv
+            code/*.png
+            code/*.npz
+          if-no-files-found: warn

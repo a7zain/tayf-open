@@ -1,7 +1,8 @@
-import ssl, fsspec, rasterio
+import os, ssl, fsspec, rasterio
 from rasterio.warp import transform_bounds
 from rasterio.windows import from_bounds
-ctx=ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt')
+_ca='/root/.ccr/ca-bundle.crt'
+ctx=ssl.create_default_context(cafile=_ca) if os.path.exists(_ca) else ssl.create_default_context()
 fs=fsspec.filesystem('https', client_kwargs={'trust_env':True}, ssl=ctx, skip_instance_cache=True)
 def read(href,bbox,out_shape=None):
     src=rasterio.open(href, opener=fs.open)
