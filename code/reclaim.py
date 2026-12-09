@@ -1,6 +1,6 @@
 """Case Study 05 (first pass): land built out into the sea at Saudi coastal mega-projects, Sentinel-2 L2A.
 Author: Ahmed Zainaddin (Tayf).
-Per site and year (2018-2026): up to six clearest dates of the year (cloud < 10%, one scene per date,
+Per site and year (2017-2026): up to six clearest dates of the year (cloud < 10%, one scene per date,
 one MGRS tile per site), per-pixel water fraction from NDWI = (green - NIR)/(green + NIR) > 0.
 Water = wet in at least half of the scenes that saw the pixel. Base = the first two years:
   land_from_sea = sea (water in both base years, part of a water body >= 2 km2) that is land now
@@ -21,7 +21,7 @@ SITES = {  # lon_min, lat_min, lon_max, lat_max
     "Dammam and Al Khobar waterfront": [50.05, 26.28, 50.25, 26.48],
     "Jubail Industrial City coast":   [49.55, 26.95, 49.80, 27.15],
 }
-YEARS = list(range(2018, 2027))
+YEARS = list(range(2017, 2027))
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
 
 def items(bbox, y):
@@ -41,22 +41,29 @@ def choose_tile(bbox, by_year):
     print("tiles", score, flush=True)
     return max(score, key=score.get)
 
-def composite(bbox, its, n=6):
-    seen = set(); pick = []
-    for i in sorted(its, key=lambda i: i.properties["eo:cloud_cover"]):
-        d = i.datetime.date()
-        if d not in seen: seen.add(d); pick.append(i)
-    pick = pick[:n]; shape = None; W = V = None; rgb = None
-    for k, it in enumerate(pick):
-        g = read(it.assets["green"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4; shape = g.shape
+def composite(bbox, its, n=6, min_cover=0.9):
+    """Median water state of up to n clear scenes that actually cover the box (older items can carry
+    a whole-tile footprint over a partly empty image, so coverage is checked on the pixels)."""
+    seen = set(); shape = None; W = V = None; rgb = None; used = []
+    for it in sorted(its, key=lambda i: i.properties["eo:cloud_cover"]):
+        d = it.datetime.date()
+        if d in seen: continue
+        g = read(it.assets["green"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        if shape is None and (g > 0).mean() < min_cover: continue   # first scene fixes the grid: must be full
+        shape = g.shape
+        if (g > 0).mean() < min_cover: continue
+        seen.add(d)
         nn = read(it.assets["nir"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
         ok = (g > 0) & (nn > 0); wet = ok & ((g - nn) / (g + nn + 1e-6) > 0)
         W = wet.astype("u1") if W is None else W + wet; V = ok.astype("u1") if V is None else V + ok
-        if k == 0:
+        if rgb is None:
             r = read(it.assets["red"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
             b = read(it.assets["blue"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
             rgb = (np.clip(np.dstack([r, g, b]) / 0.3, 0, 1) ** 0.8 * 255).astype("u1")[::2, ::2]
-    return dict(dates=sorted(i.datetime.date().isoformat() for i in pick), water=(W >= np.maximum(V, 1) / 2) & (V > 0), valid=V, rgb=rgb)
+        used.append(d.isoformat())
+        if len(used) == n: break
+    if len(used) < 3: return None
+    return dict(dates=sorted(used), water=(W >= np.maximum(V, 1) / 2) & (V > 0), valid=V, rgb=rgb)
 
 def clean(m, min_px=50):
     lab, n = ndimage.label(m)
@@ -78,7 +85,9 @@ def run(i):
     for y in YEARS:
         its = by_year[y].get(tile, [])
         if len(its) < 3: print(name, y, "too few scenes", len(its), flush=True); continue
-        C[y] = composite(bbox, its); print(name, y, C[y]["dates"], flush=True)
+        c = composite(bbox, its)
+        if c is None: print(name, y, "too few full-cover scenes", flush=True); continue
+        C[y] = c; print(name, y, c["dates"], flush=True)
     ys = sorted(C)
     seen_all = np.logical_and.reduce([C[y]["valid"] >= 2 for y in ys])
     W = {y: C[y]["water"] & seen_all for y in ys}
