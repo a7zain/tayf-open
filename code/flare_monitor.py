@@ -12,22 +12,20 @@ import sys, csv, json, math, datetime as dt, numpy as np, pystac_client, rasteri
 from rasterio.warp import transform_bounds, transform as wtransform
 from rasterio.windows import from_bounds
 from scipy import ndimage
-from rio_range import fs
 from flare_scan import SITES
 
 DATA = "../data"
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
 
 def read_win(href, bbox, out_shape=None):
-    src = rasterio.open(href, opener=fs.open)   # no context manager: closing fsspec-backed files can raise (see rio_range.py)
-    b = transform_bounds("EPSG:4326", src.crs, *bbox); w = from_bounds(*b, src.transform)
-    kw = dict(window=w, boundless=True, fill_value=0)
-    if out_shape: kw["out_shape"] = out_shape
-    a = src.read(1, **kw); T = src.window_transform(w); crs = src.crs
-    if out_shape: T = T * T.scale(w.width / out_shape[1], w.height / out_shape[0])
-    try: src.close()
-    except Exception: pass
-    return a, T, crs
+    # GDAL's own HTTP reader (no fsspec opener): this runs on GitHub's machines, which reach the bucket directly
+    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), rasterio.open(href) as src:
+        b = transform_bounds("EPSG:4326", src.crs, *bbox); w = from_bounds(*b, src.transform)
+        kw = dict(window=w, boundless=True, fill_value=0)
+        if out_shape: kw["out_shape"] = out_shape
+        a = src.read(1, **kw); T = src.window_transform(w); crs = src.crs
+        if out_shape: T = T * T.scale(w.width / out_shape[1], w.height / out_shape[0])
+        return a, T, crs
 
 def dist_m(lat1, lon1, lat2, lon2):
     return math.hypot((lat1 - lat2) * 111320, (lon1 - lon2) * 111320 * math.cos(math.radians(lat1)))
@@ -57,13 +55,13 @@ def scan(area, bbox, y, m, sites):
         c, r = Tinv * (xs[0], ys[0]); r, c = int(r), int(c)
         covered = 0 <= r < valid.shape[0] and 0 <= c < valid.shape[1] and valid[max(r-2,0):r+3, max(c-2,0):c+3].any()
         lit = any(dist_m(la, lo, float(s["lat"]), float(s["lon"])) <= 100 for la, lo in spots)
-        status[s["site_id"]] = (covered, lit)
+        status[s["site_id"]] = (bool(covered), bool(lit))
     matched = sum(1 for la, lo in spots if any(s["area"] == area and dist_m(la, lo, float(s["lat"]), float(s["lon"])) <= 100 for s in sites))
     pers = [s["site_id"] for s in sites if s["area"] == area and s["persistent"] == "True"]
     row = dict(month=f"{y}-{m:02d}", area=area, scene_date=it.datetime.date().isoformat(), sentinel2_item=it.id,
                cloud_pct=round(it.properties["eo:cloud_cover"], 1), area_covered_share=round(float(valid.mean()), 2),
-               hot_spots=n, persistent_sites_lit=sum(status[p][1] for p in pers),
-               persistent_sites_covered=sum(status[p][0] for p in pers), new_hot_spots=n - matched,
+               hot_spots=int(n), persistent_sites_lit=int(sum(bool(status[p][1]) for p in pers)),
+               persistent_sites_covered=int(sum(bool(status[p][0]) for p in pers)), new_hot_spots=int(n - matched),
                new_hot_spot_coords=";".join(f"{la:.5f},{lo:.5f}" for la, lo in spots
                                           if not any(s["area"] == area and dist_m(la, lo, float(s["lat"]), float(s["lon"])) <= 100 for s in sites)))
     print(json.dumps(row), flush=True)
