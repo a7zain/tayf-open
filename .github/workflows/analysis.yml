@@ -7,12 +7,13 @@ on:
       job:
         description: "Which analysis to run"
         type: choice
-        options: [flare-test, flare-full, redsea-scout, redsea-change]
+        options: [flare-test, flare-full, redsea-scout, redsea-change, redsea-years]
         default: flare-test
 permissions:
   contents: write
 jobs:
   run:
+    if: inputs.job != 'redsea-years'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -55,3 +56,30 @@ jobs:
             code/*.png
             code/*.npz
           if-no-files-found: warn
+
+  redsea-years:
+    # Every year 2019-2026, one Red Sea site per runner, all six in parallel.
+    if: inputs.job == 'redsea-years'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy rasterio fsspec aiohttp pystac-client matplotlib pillow shapely
+      - name: Red Sea mangroves, all years, site ${{ matrix.site }}
+        working-directory: code
+        run: python rs_mangroves.py years ${{ matrix.site }}
+      - name: Save results to a results branch
+        if: always()
+        run: |
+          B="results/redsea-years-${{ github.run_id }}-${{ matrix.site }}"
+          mkdir -p /tmp/out && cp code/rs_*.json code/rs_*.png code/rs_*_maps.npz /tmp/out/ 2>/dev/null || true
+          git config user.name "tayf-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$B" && git rm -rqf . && git clean -fdxq && cp /tmp/out/* . 2>/dev/null || true
+          git add -A && git commit -qm "Results: redsea-years site ${{ matrix.site }} (run ${{ github.run_id }})" && git push -q origin "$B"
