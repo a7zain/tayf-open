@@ -1,0 +1,35 @@
+[
+ {
+  "site": "Abqaiq",
+  "month": "2026-05",
+  "date": "2026-05-03",
+  "item": "S2C_39RUJ_20260503_0_L2A",
+  "cloud": 0.1,
+  "hot": 14,
+  "clusters": 2,
+  "valid": 1.0,
+  "b12max": 1.423
+ },
+ {
+  "site": "Ras Tanura",
+  "month": "2026-05",
+  "date": "2026-05-05",
+  "item": "S2A_39RVK_20260505_0_L2A",
+  "cloud": 0.1,
+  "hot": 36,
+  "clusters": 6,
+  "valid": 1.0,
+  "b12max": 1.535
+ },
+ {
+  "site": "Jubail",
+  "month": "2026-05",
+  "date": "2026-05-01",
+  "item": "S2B_39RUL_20260501_0_L2A",
+  "cloud": 1.1,
+  "hot": 26,
+  "clusters": 10,
+  "valid": 0.43,
+  "b12max": 1.566
+ }
+]
