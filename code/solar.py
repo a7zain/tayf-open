@@ -2,8 +2,9 @@
 Author: Ahmed Zainaddin (Tayf).
 PV arrays are dark across the short-wave infrared, while the desert around them is bright.
 Per site and year (2018-2026): median of up to six clearest scenes (cloud < 5%) that fully cover the box.
-A pixel is 'new dark surface' in a year when its median SWIR-1 (B11) and NIR (B08) are both below 70%
-of their values in the base year (the first year). Patches under 5 ha are dropped.
+A pixel is 'new dark surface' in a year when its median red reflectance (B04) is below 65% of its value
+in the base year (the first year) and SWIR-1 (B11) has not risen (below 90% of base). On Saudi sand, PV
+arrays darken the visible strongly but SWIR-1 only by 10-25%, so the red band carries the test. Patches under 5 ha are dropped.
 The plant footprint is the union of new dark surface in the last two years (both years required).
 Area per year is counted inside that footprint, which shows when the arrays were laid down.
 Usage: python solar.py site <i>"""
@@ -42,7 +43,7 @@ def composite(bbox, its, shape, n=6):
         try: s = rd(it.assets["swir16"].href, bbox, shape)
         except Exception as e: print("skip", it.id, str(e)[:60], flush=True); continue
         if (s > 0).mean() < 0.9: continue
-        try: nn = rd(it.assets["nir"].href, bbox, shape)
+        try: nn = rd(it.assets["red"].href, bbox, shape)   # stored as N: red band (PV arrays darken the visible most)
         except Exception: continue
         seen.add(d); S.append(np.where(s > 0, s, np.nan)); N.append(np.where(nn > 0, nn, np.nan)); used.append(d.isoformat())
         if rgb is None:
@@ -70,10 +71,10 @@ def run(i):
         if c is None: print(name, y, "too few scenes", flush=True); continue
         C[y] = c; print(name, y, c["dates"], flush=True)
     ys = sorted(C); b = C[ys[0]]["swir"]
-    bn = C[ys[0]]["nir"]
-    dark = {y: clean((C[y]["swir"] < 0.7 * b) & (C[y]["nir"] < 0.7 * bn)) for y in ys}
-    lp = {y: [round(float(np.nanpercentile(C[y]["swir"] / b, q)), 3) for q in (1, 5, 50)] for y in ys}
-    print("swir ratio percentiles 1/5/50:", lp, flush=True)
+    bn = C[ys[0]]["nir"]   # red band
+    dark = {y: clean((C[y]["nir"] < 0.65 * bn) & (C[y]["swir"] < 0.9 * b)) for y in ys}
+    lp = {y: [round(float(np.nanpercentile(C[y]["nir"] / bn, q)), 3) for q in (1, 5, 20, 50)] for y in ys}
+    print("red ratio percentiles 1/5/20/50:", lp, flush=True)
     plant = clean(dark[ys[-1]] & dark[ys[-2]])
     out = dict(site=name, bbox=bbox, tile=tile, base_year=ys[0], plant_km2=round(plant.sum() / 1e4, 3), years={})
     for y in ys:
