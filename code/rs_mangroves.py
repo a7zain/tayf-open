@@ -41,7 +41,11 @@ def choose_tile(bbox):
 
 def composite(bbox, tile, y, n=5):
     """Low-memory composite: per scene keep NDVI (float16) and a water flag; RGB from the clearest scene only."""
-    its = sorted(pick(bbox, y).get(tile, []), key=lambda i: i.properties["eo:cloud_cover"])[:n]
+    seen = set(); its = []
+    for i in sorted(pick(bbox, y).get(tile, []), key=lambda i: i.properties["eo:cloud_cover"]):
+        d = i.datetime.date()
+        if d not in seen: seen.add(d); its.append(i)   # Earth Search can list one date twice (reprocessed); keep one
+    its = its[:n]
     shape = None; ND = []; W = None; V = None; rgb = None
     for k, it in enumerate(its):
         g = read(it.assets["green"].href, bbox, out_shape=shape)[0].astype("f4") * 1e-4; shape = g.shape
