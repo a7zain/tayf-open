@@ -14,6 +14,11 @@ Key facts (release 0.2, 8 December 2026):
 - [Yanbu port surface anomaly, 2022 (CSV)](data/yanbu-port-2022-surface-anomaly.csv)
 - [Tarut Bay shore vegetation (mangroves), 2019-2026 (CSV)](data/tarut-bay-shore-vegetation-2019-2026.csv): area by year and shore, green and dense canopy
 
+## Case studies
+- [Case Study 01: Yanbu port spill, October 2022](https://tayf.space/case-studies/yanbu-port-2022/)
+- [Case Study 02: Gas flares of the Eastern Province, 2025–2026](https://tayf.space/case-studies/eastern-province-gas-flares/)
+- [Case Study 03: Tarut Bay mangroves, 2019–2026](https://tayf.space/case-studies/tarut-bay-mangroves/)
+
 ## Methods
 - [Gas flare detection with Sentinel-2 SWIR](methods/flare-detection.md)
 - [Yanbu surface-film test](methods/yanbu-surface-film.md)

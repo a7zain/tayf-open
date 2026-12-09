@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tayf Case Study 01: Yanbu port spill, October 2022: what free satellite data can and cannot say</title>
+<meta name="description" content="Sentinel-2 imaged King Fahd Industrial Port, Yanbu, within minutes of a reported leak on 1 Oct 2022: 14.0% of nearby water showed a near-infrared surface-film anomaly against 4.7% five days earlier; Sentinel-1 radar showed no slick 11 days later.">
+<meta name="author" content="Ahmed Zainaddin"><link rel="canonical" href="https://tayf.space/case-studies/yanbu-port-2022/">
+<meta name="citation_title" content="Tayf Case Study 01: Yanbu port spill, October 2022: what free satellite data can and cannot say"><meta name="citation_author" content="Zainaddin, Ahmed"><meta name="citation_publication_date" content="2026/12/08"><meta name="citation_publisher" content="Tayf">
+<meta property="og:title" content="Yanbu port spill, October 2022: what free satellite data can and cannot say"><meta property="og:description" content="Sentinel-2 imaged King Fahd Industrial Port, Yanbu, within minutes of a reported leak on 1 Oct 2022: 14.0% of nearby water showed a near-infrared surface-film anomaly against 4.7% five days earlier; Sentinel-1 radar showed no slick 11 days later."><meta property="og:type" content="article"><meta property="og:url" content="https://tayf.space/case-studies/yanbu-port-2022/"><meta property="og:image" content="https://tayf.space/case-studies/yanbu-port-2022/fig1.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Yanbu port spill, October 2022: what free satellite data can and cannot say", "name": "Tayf Case Study 01: Yanbu port spill, October 2022: what free satellite data can and cannot say", "description": "Sentinel-2 imaged King Fahd Industrial Port, Yanbu, within minutes of a reported leak on 1 Oct 2022: 14.0% of nearby water showed a near-infrared surface-film anomaly against 4.7% five days earlier; Sentinel-1 radar showed no slick 11 days later.", "datePublished": "2026-12-08", "url": "https://tayf.space/case-studies/yanbu-port-2022/", "inLanguage": "en", "keywords": ["Yanbu", "oil spill", "Sentinel-2", "Sentinel-1", "Red Sea"], "author": {"@type": "Person", "name": "Ahmed Zainaddin"}, "publisher": {"@type": "Organization", "name": "Tayf (طيف)", "url": "https://tayf.space"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@type": "Dataset", "name": "Tayf Open Data, release 0.2", "identifier": "https://doi.org/10.5281/zenodo.25005857", "url": "https://tayf.space"}, "spatialCoverage": {"@type": "Place", "name": "Saudi Arabia"}}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mute:light-dark(#5b6168,#9aa5a8);--rule:light-dark(#d9dcdf,#26343a);--teal:light-dark(#0b5d63,#5fb7bd);--card:light-dark(#f4f6f6,#121d20)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+main,header,footer{max-width:820px;margin:0 auto;padding:0 20px}header{padding-top:28px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:var(--teal)}
+h1,h2{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,4.5vw,44px);margin:.4em 0 .2em}h2{font-size:28px;margin:1.6em 0 .4em}
+.by{color:var(--mute);font-size:15px}a{color:var(--teal)}
+img{max-width:100%;height:auto;display:block;margin:12px 0 4px;border:1px solid var(--rule);border-radius:4px}
+p.cap{font-size:14px;color:var(--mute);margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}th{font-weight:600}
+code{font-size:.9em;background:var(--card);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.cite{background:var(--card);padding:14px 16px;border-radius:6px;font-size:15px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule);margin-top:48px;padding-top:16px;padding-bottom:40px}
+</style></head><body>
+<header><div class="crumb"><a href="/">Tayf · طيف</a> / <a href="/case-studies/">Case studies</a> / 01</div>
+<h1>Yanbu port spill, October 2022: what free satellite data can and cannot say</h1><div class="by">Tayf Case Study 01 · By Ahmed Zainaddin · Published 8 December 2026</div></header>
+<main><p>Sentinel-2 passed over Yanbu at 11:13 local time on 1 Oct 2022, within minutes of the reported leak at King Fahd Industrial Port. That pass shows three times more surface-film anomalies on the water northwest of the port jetties than the clear baseline five days earlier: 14.0% of water pixels against 4.7%. By 6 Oct the share fell to 8.8%. Sentinel-1 radar 11 days later shows a uniform sea with no slick left. The signal is consistent with a short-lived slick drifting along the coast, but free data alone cannot prove it was oil.</p>
+<h2>The event and the data</h2>
+<p>On Saturday 1 Oct 2022, a leak was reported at about 11:00 at King Fahd Industrial Port in Yanbu. The National Center for Environmental Compliance said it used air, marine and coastal surveillance, including satellite remote sensing, to contain it (<a href="https://saudigazette.com.sa/article/625909">Saudi Gazette, 11 Oct 2022</a>). No public source gives the exact berth, slick size or cause.</p>
+<table>
+<thead>
+<tr>
+<th>Date (2022)</th>
+<th>Sensor</th>
+<th>Time (local)</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26 Sep</td>
+<td>Sentinel-2 L2A, tile 37QDG</td>
+<td>11:13</td>
+<td>Optical baseline, 5 days before</td>
+</tr>
+<tr>
+<td>30 Sep</td>
+<td>Sentinel-1 RTC, VV</td>
+<td>18:30</td>
+<td>Radar baseline, 1 day before</td>
+</tr>
+<tr>
+<td>1 Oct</td>
+<td>Sentinel-2 L2A</td>
+<td>11:13</td>
+<td>Optical, at the hour of the report</td>
+</tr>
+<tr>
+<td>6 Oct</td>
+<td>Sentinel-2 L2A</td>
+<td>11:13</td>
+<td>Optical, 5 days after</td>
+</tr>
+<tr>
+<td>11 Oct</td>
+<td>Sentinel-2 L2A</td>
+<td>11:13</td>
+<td>Optical, 10 days after</td>
+</tr>
+<tr>
+<td>12 Oct</td>
+<td>Sentinel-1 RTC, VV</td>
+<td>18:30</td>
+<td>Radar, 11 days after</td>
+</tr>
+</tbody>
+</table>
+<p>All data is free: Sentinel-2 from the Element 84 Earth Search catalogue, Sentinel-1 from Microsoft Planetary Computer. Sentinel-1 had only one satellite in 2022, so there was no radar pass between 30 Sep and 12 Oct.</p>
+<h2>Results</h2>
+<p><strong>Where we looked.</strong> The analysis window covers about 13 by 8 km of sea and coast northwest of the industrial port jetties.</p>
+<img alt="Yanbu industrial coast on 1 Oct 2022, Sentinel-2 true colour, around the analysis window" src="fig1.jpg" loading="lazy"><p class="cap">Yanbu industrial coast on 1 Oct 2022, Sentinel-2 true colour, around the analysis window</p>
+<p><strong>Optical: a sharp rise in surface films at the hour of the report.</strong> Oil and other surface films smooth small waves, which changes how sunlight glints off the sea in the near-infrared. Each pixel is compared with its local background, and pixels that differ by more than 15% are flagged. The flagged share was 4.7% on 26 Sep, 14.0% on 1 Oct, 8.8% on 6 Oct and 9.6% on 11 Oct. On 1 Oct the anomalies form filaments drifting northwest along the coast from the jetties. A different pattern appears on 11 Oct: a single long streak parallel to the shore.</p>
+<img alt="Near-infrared surface-film anomalies on four dates; red and blue are departures from the local background" src="fig2.jpg" loading="lazy"><p class="cap">Near-infrared surface-film anomalies on four dates; red and blue are departures from the local background</p>
+<p><strong>Radar: no slick left 11 days later.</strong> Oil damps radar backscatter and shows as dark patches. The sea is uniform in both radar scenes: the median backscatter is −14.8 dB on 30 Sep and −15.3 dB on 12 Oct, with no dark features in the window. The 11 Oct streak did not show in radar the next evening, which points to a natural film or wind pattern rather than oil.</p>
+<img alt="Sentinel-1 radar backscatter on 30 Sep and 12 Oct 2022; no dark slick in either scene" src="fig3.jpg" loading="lazy"><p class="cap">Sentinel-1 radar backscatter on 30 Sep and 12 Oct 2022; no dark slick in either scene</p>
+<h2>Limits, and what Tayf would do differently</h2>
+<p>This study shows what free data can and cannot say. It catches a timely signal, but it cannot name the substance.</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Effect</th>
+<th>What Tayf would add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact berth and slick size not public</td>
+<td>The window may miss part of the slick</td>
+<td>Ask NCEC or the port operator for the incident record</td>
+</tr>
+<tr>
+<td>Surface films are not always oil</td>
+<td>Natural films and wind patterns look similar</td>
+<td>Spectra: hydrocarbon absorption bands from hyperspectral data such as EnMAP</td>
+</tr>
+<tr>
+<td>One radar satellite in 2022, 12-day revisit</td>
+<td>No radar between 30 Sep and 12 Oct</td>
+<td>Commercial radar tasking through NSG's UP42, or the second Sentinel-1 satellite now in orbit</td>
+</tr>
+<tr>
+<td>Coastal reefs and shallows also flag</td>
+<td>Some anomalies along the shore are the seabed</td>
+<td>A water-depth mask before scoring</td>
+</tr>
+<tr>
+<td>No ground truth</td>
+<td>Cannot confirm oil</td>
+<td>Field samples or a regulator's report to calibrate</td>
+</tr>
+</tbody>
+</table>
+<p>What it proves for Tayf: Basira's change logic and free data can flag an event on the day, at no cost. Mizan becomes credible only with Spectra (what it is) and a ground-truth partner (proof).</p>
+<h2>Method and reproducibility</h2>
+<ol>
+<li>Search both catalogues for scenes covering the window between 20 Sep and 15 Oct 2022.</li>
+<li>Read only the window from each cloud-optimised file (10 m Sentinel-2 bands; Sentinel-1 radiometrically terrain-corrected VV).</li>
+<li>Mask land: near-infrared reflectance above 0.07 is land.</li>
+<li>Optical score: compare each water pixel's near-infrared value with the median of a 610 m neighbourhood, and flag differences above 15%.</li>
+<li>Radar check: convert VV to decibels, take the sea median, and flag pixels below −22 dB as possible slicks.</li>
+</ol>
+<p>The script is <code>tayf_case01_yanbu.py</code> (about 80 lines of Python, free libraries only). It is published in the Tayf Open Data release, <a href="https://github.com/a7zain/tayf-open/blob/main/code/tayf_case01_yanbu.py"><code>code/tayf_case01_yanbu.py</code></a>; the result table is <a href="/data/yanbu-port-2022-surface-anomaly.csv"><code>yanbu-port-2022-surface-anomaly.csv</code></a>. Thresholds were set by eye on this event; Case Study 2 should test them on more scenes.</p>
+<h2>How to cite</h2><p class="cite">Zainaddin, A. (2026). <i>Tayf Case Study 01: Yanbu port spill, October 2022: what free satellite data can and cannot say.</i> Tayf. https://tayf.space/case-studies/yanbu-port-2022/. Data: Tayf Open Data 0.2, <a href="https://doi.org/10.5281/zenodo.25005857">doi:10.5281/zenodo.25005857</a>.</p></main>
+<footer>Tayf (طيف) publishes open Earth observation results on Saudi industrial and coastal sites. Text and figures CC BY 4.0. Contains modified Copernicus Sentinel data. <a href="/">Atlas and open data</a> · <a href="https://github.com/a7zain/tayf-open">GitHub</a></footer>
+</body></html>
