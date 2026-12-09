@@ -2,7 +2,7 @@
 
 Tayf (طيف, "spectrum") is an independent Earth observation initiative based in Saudi Arabia. We measure the environmental footprint of industrial sites in Arabia from free satellite data and publish every result with its data, method and code, so anyone can check it.
 
-Website: https://tayf.space · DOI: [10.5281/zenodo.25005857](https://doi.org/10.5281/zenodo.25005857) · Author: Ahmed Zainaddin · Last updated: 8 December 2026 · Release 0.2
+Website: https://tayf.space · DOI: [10.5281/zenodo.25005857](https://doi.org/10.5281/zenodo.25005857) · Author: Ahmed Zainaddin · Last updated: 9 December 2026 · Release 0.3
 
 ## Datasets
 
@@ -12,16 +12,18 @@ Website: https://tayf.space · DOI: [10.5281/zenodo.25005857](https://doi.org/10
 | Monthly flare counts | Hot spots per area per month, with the Sentinel-2 scene used | Jan 2025 – Nov 2026 | [CSV](data/flare-monthly-counts-2025-2026.csv) |
 | Yanbu port surface anomaly | Share of water flagged by a near-infrared surface-film test around the 1 Oct 2022 leak at King Fahd Industrial Port, plus Sentinel-1 radar checks | Sep – Oct 2022 | [CSV](data/yanbu-port-2022-surface-anomaly.csv) |
 | Tarut Bay shore vegetation (mangroves) | Green shore vegetation and dense canopy area per year, for all of Tarut Bay and for four shores | Oct–Dec 2019 – Oct–Dec 2026 | [CSV](data/tarut-bay-shore-vegetation-2019-2026.csv) |
+| Red Sea shore vegetation (mangroves) | Green shore vegetation and dense canopy area per year at six sites from Yanbu to the Farasan Islands, with scene dates, site boxes and change totals | Oct–Dec 2019 – Oct–Dec 2026 | [By year (CSV)](data/red-sea-shore-vegetation-2019-2026.csv) · [Sites (CSV)](data/red-sea-sites-2019-2026.csv) |
 
 ## Key findings
 
 - **Eastern Province gas flares (2025–2026).** 23 flare sites were active in at least half of the clear monthly Sentinel-2 scenes: 2 at Abqaiq, 4 at Ras Tanura and 17 in Jubail Industrial City. Abqaiq's two flares appeared in 23 of 23 and 19 of 23 months. Method: [flare detection](methods/flare-detection.md).
 - **Yanbu port leak (1 Oct 2022).** In a Sentinel-2 image taken in the same hour as the reported leak, 14.0% of the water near the port was flagged, against 4.7% five days earlier. Sentinel-1 radar scenes on 30 Sep and 12 Oct showed no dark slick, so the signal fits a short-lived surface film but does not prove oil. Method: [surface-film test](methods/yanbu-surface-film.md).
-- **Tarut Bay mangroves (2019–2026).** Green shore vegetation, mostly grey mangrove, grew from 2.86 to 5.42 km², and dense canopy from 1.22 to 3.24 km². The largest gains are on Tarut Island's north shore, Ras Tanura's south shore and the Safwa coast, which fits the known planting programmes. Method: [Tarut Bay mangroves](methods/tarut-bay-mangroves.md).
+- **Tarut Bay and Red Sea mangroves (2019–2026).** Green shore vegetation, mostly grey mangrove, grew from 2.86 to 5.42 km², and dense canopy from 1.22 to 3.24 km². The largest gains are on Tarut Island's north shore, Ras Tanura's south shore and the Safwa coast, which fits the known planting programmes. Method: [Tarut Bay mangroves](methods/tarut-bay-mangroves.md).
+- **Red Sea mangroves (2019–2026).** At six sites from Yanbu to the Farasan Islands, green shore vegetation averaged 10.53 km² in 2019–20 and 11.25 km² in 2025–26, inside the year-to-year tide noise. Rabigh's Khor Al-Kharrar is the clear gain: dense canopy rose from 0.62 to 0.88 km². Method: [Red Sea mangroves](methods/red-sea-mangroves.md). Case study: [tayf.space/case-studies/red-sea-mangroves](https://tayf.space/case-studies/red-sea-mangroves/).
 
 ## How to cite
 
-Zainaddin, A. (2026). *Tayf Open Data, release 0.2: gas flares of the Eastern Province (2025–2026), the Yanbu port surface anomaly (2022) and Tarut Bay mangroves (2019–2026).* Tayf. [doi:10.5281/zenodo.25005857](https://doi.org/10.5281/zenodo.25005857). See [CITATION.cff](CITATION.cff).
+Zainaddin, A. (2026). *Tayf Open Data, release 0.3: gas flares of the Eastern Province (2025–2026), the Yanbu port surface anomaly (2022) and Tarut Bay and Red Sea mangroves (2019–2026).* Tayf. [doi:10.5281/zenodo.25005857](https://doi.org/10.5281/zenodo.25005857). See [CITATION.cff](CITATION.cff).
 
 ## Licence
 

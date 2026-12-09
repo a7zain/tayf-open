@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these data or methods, please cite them as below."
-title: "Tayf Open Data, release 0.2: gas flares of the Eastern Province (2025-2026), the Yanbu port surface anomaly (2022) and Tarut Bay mangroves (2019-2026)"
-version: "0.2"
-date-released: 2026-12-08
+title: "Tayf Open Data, release 0.3: gas flares of the Eastern Province (2025-2026), the Yanbu port surface anomaly (2022) and Tarut Bay and Red Sea mangroves (2019-2026)"
+version: "0.3"
+date-released: 2026-12-09
 doi: 10.5281/zenodo.25005857
 url: "https://tayf.space"
 repository-code: "https://github.com/a7zain/tayf-open"
@@ -22,6 +22,10 @@ keywords:
   - oil spill
   - mangroves
   - Tarut Bay
+  - Red Sea
+  - Rabigh
+  - Jazan
+  - Farasan Islands
   - Saudi Arabia
   - Eastern Province
   - remote sensing
@@ -33,3 +37,6 @@ abstract: >-
   at King Fahd Industrial Port, Yanbu, on the day of a reported leak (1 October 2022).
   Release 0.2 adds Tarut Bay shore vegetation, mostly grey mangrove, from Sentinel-2 NDVI:
   2.86 km2 in Oct-Dec 2019 and 5.42 km2 in Oct-Dec 2026 (dense canopy 1.22 to 3.24 km2).
+  Release 0.3 adds six Red Sea mangrove sites from Yanbu to the Farasan Islands (2019-2026):
+  green shore 10.53 km2 (2019-20 mean) and 11.25 km2 (2025-26 mean), within tide noise,
+  with a clear gain at Rabigh, Khor Al-Kharrar (dense canopy 0.62 to 0.88 km2).
