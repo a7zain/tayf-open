@@ -2,8 +2,8 @@
 Author: Ahmed Zainaddin (Tayf).
 PV arrays are dark across the short-wave infrared, while the desert around them is bright.
 Per site and year (2018-2026): median of up to six clearest scenes (cloud < 5%) that fully cover the box.
-A pixel is 'new dark surface' in a year when its median SWIR-1 (B11) is below 0.20 and below 60% of
-its value in the base year (the first year), and NIR (B08) is below 0.25. Patches under 5 ha are dropped.
+A pixel is 'new dark surface' in a year when its median SWIR-1 (B11) and NIR (B08) are both below 70%
+of their values in the base year (the first year). Patches under 5 ha are dropped.
 The plant footprint is the union of new dark surface in the last two years (both years required).
 Area per year is counted inside that footprint, which shows when the arrays were laid down.
 Usage: python solar.py site <i>"""
@@ -70,7 +70,10 @@ def run(i):
         if c is None: print(name, y, "too few scenes", flush=True); continue
         C[y] = c; print(name, y, c["dates"], flush=True)
     ys = sorted(C); b = C[ys[0]]["swir"]
-    dark = {y: clean((C[y]["swir"] < 0.20) & (C[y]["swir"] < 0.6 * b) & (C[y]["nir"] < 0.25)) for y in ys}
+    bn = C[ys[0]]["nir"]
+    dark = {y: clean((C[y]["swir"] < 0.7 * b) & (C[y]["nir"] < 0.7 * bn)) for y in ys}
+    lp = {y: [round(float(np.nanpercentile(C[y]["swir"] / b, q)), 3) for q in (1, 5, 50)] for y in ys}
+    print("swir ratio percentiles 1/5/50:", lp, flush=True)
     plant = clean(dark[ys[-1]] & dark[ys[-2]])
     out = dict(site=name, bbox=bbox, tile=tile, base_year=ys[0], plant_km2=round(plant.sum() / 1e4, 3), years={})
     for y in ys:
