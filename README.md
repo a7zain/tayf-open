@@ -2,7 +2,7 @@
 
 Tayf (طيف, "spectrum") is an independent Earth observation initiative based in Saudi Arabia. We measure the environmental footprint of industrial sites in Arabia from free satellite data and publish every result with its data, method and code, so anyone can check it.
 
-Author: Ahmed Zainaddin · Last updated: 8 December 2026 · Release 0.2
+Website: https://tayf.space · Author: Ahmed Zainaddin · Last updated: 8 December 2026 · Release 0.2
 
 ## Datasets
 
