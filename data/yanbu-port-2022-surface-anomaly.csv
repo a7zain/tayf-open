@@ -1,0 +1,7 @@
+date,sensor,measure,value,note
+2022-09-26,Sentinel-2,share_of_water_flagged_pct,4.7,"baseline, 5 days before"
+2022-10-01,Sentinel-2,share_of_water_flagged_pct,14.0,same hour as reported leak (pass 11:13 local)
+2022-10-06,Sentinel-2,share_of_water_flagged_pct,8.8,
+2022-10-11,Sentinel-2,share_of_water_flagged_pct,9.6,
+2022-09-30,Sentinel-1,sea_vv_median_db,-14.8,no dark slick
+2022-10-12,Sentinel-1,sea_vv_median_db,-15.3,no dark slick

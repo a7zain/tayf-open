@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tayf Atlas: Eastern Province gas flares</title>
+<meta name="claude:search" content="An open data bulletin from Tayf listing gas flare sites detected by satellite in Saudi Arabia's Eastern Province, 2025 to 2026, with coordinates, a dot map per area, a sortable site table, the method and a citation. Also called the Tayf Atlas or flare atlas.">
+<meta name="author" content="Ahmed Zainaddin">
+<meta name="description" content="Tayf Atlas release 0.2: 23 persistent gas flare sites at Abqaiq, Ras Tanura and Jubail Industrial City, Saudi Arabia, detected in monthly Sentinel-2 short-wave infrared imagery from January 2025 to November 2026. Open data under CC BY 4.0.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset",
+"name":"Tayf flare sites, Eastern Province, Saudi Arabia, January 2025 to November 2026",
+"description":"Gas flare and industrial hot spots detected in monthly Copernicus Sentinel-2 Level-2A short-wave infrared imagery (bands B8A, B11, B12) over Abqaiq, Ras Tanura and Jubail Industrial City. 141 hot spots, of which 23 were detected in at least half of the clear scenes covering them (Abqaiq 2, Ras Tanura 4, Jubail 17). Each site has latitude, longitude, detection share, and first and last date seen.",
+"version":"0.2","datePublished":"2026-12-08","license":"https://creativecommons.org/licenses/by/4.0/",
+"author":{"@type":"Person","name":"Ahmed Zainaddin","sameAs":"https://www.linkedin.com/in/ahmed-zainaddin"},"creator":{"@type":"Person","name":"Ahmed Zainaddin","sameAs":"https://www.linkedin.com/in/ahmed-zainaddin"},"publisher":{"@type":"Organization","name":"Tayf (طيف)"},
+"keywords":["gas flaring","Sentinel-2","short-wave infrared","Saudi Arabia","Eastern Province","Abqaiq","Ras Tanura","Jubail","Earth observation","remote sensing","mangroves","Tarut Bay"],
+"temporalCoverage":"2025-01/2026-11",
+"spatialCoverage":{"@type":"Place","name":"Eastern Province, Saudi Arabia","geo":{"@type":"GeoShape","box":"25.88 49.40 27.12 50.20"}},
+"isBasedOn":"Copernicus Sentinel-2 Level-2A, via Earth Search (Element 84)",
+"measurementTechnique":"Pixel is hot when B12>0.8, B11>0.6, B12>1.5×B8A and B12 is at least 0.3 above its 9×9 median; touching hot pixels form one site; persistent when detected in at least half of covering scenes.",
+"variableMeasured":["latitude","longitude","detection share","scenes detected","scenes clear","first seen","last seen"]}
+</script>
+<style>
+/* VOICE: a statistical bulletin, calm and exact, conclusion first.
+   IDEA: a national statistics release sheet for one dataset.
+   PICTURE: three dot maps of the flare sites, dot size by how often seen.
+   COLOUR and TYPE: white, ink, one deep teal; flare dots in a hot orange. Libre Caslon Text + Inter.
+   LAYOUT: title band, key figures, maps, table, method, citation. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mute:light-dark(#5b6168,#9aa5a8);--rule:light-dark(#d9dcdf,#26343a);--teal:light-dark(#0b5d63,#5fb7bd);--hot:light-dark(#d9531e,#ff8a50);--card:light-dark(#f4f6f6,#121d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:32px;margin-bottom:14px}
+p{max-width:70ch}a{color:var(--teal)}.mute{color:var(--mute)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.brand{display:flex;gap:10px;align-items:baseline;font-weight:600;margin-bottom:28px}.brand span{color:var(--mute);font-weight:400}
+.lead{font-size:19px;margin:18px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:0 16px;margin-top:32px;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 6px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-family:'Libre Caslon Text',Georgia,serif;font-size:44px;font-weight:400;line-height:1.1;color:var(--teal)}
+.figs span{font-size:14px;color:var(--mute)}
+</style>
+<header class="band top"><div class="wrap">
+<div class="brand">TAYF · طيف <span>Atlas · Open data release 0.2 · By Ahmed Zainaddin · 8 December 2026</span></div>
+<h1>23 gas flare sites in Saudi Arabia's Eastern Province were lit in at least half of the monthly satellite images, 2025–2026</h1>
+<p class="lead">Monthly Sentinel-2 satellite images from January 2025 to November 2026 show 141 hot spots at Abqaiq, Ras Tanura and Jubail Industrial City. 23 of them were lit in at least half of the clear images that covered them. Every site, coordinate and method step is published here for anyone to check and reuse.</p>
+<div class="figs">
+<div><b>23</b><span>persistent flare sites</span></div>
+<div><b>141</b><span>hot spots seen at least once</span></div>
+<div><b>3</b><span>industrial areas: Abqaiq, Ras Tanura, Jubail</span></div>
+<div><b>20 m</b><span>pixel size (Sentinel-2 SWIR)</span></div>
+</div>
+</div></header>
+
+<style>
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-top:20px}
+.map{background:var(--card);border-radius:6px;padding:16px}
+.map h3{margin:0 0 2px;font-size:17px}.map p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;border-radius:50%;background:var(--hot);vertical-align:middle;margin-inline-end:6px}
+</style>
+<section class="band"><div class="wrap">
+<h2>Where the sites are</h2>
+<p>Each dot is a hot spot at its true position. Larger, darker dots were lit in more of the clear monthly images. Grid lines are every 0.02° (about 2 km).</p>
+<div class="maps" id="maps"></div>
+<div class="key"><span><i style="width:16px;height:16px"></i>seen in every clear image</span><span><i style="width:10px;height:10px;opacity:.7"></i>seen in about half</span><span><i style="width:6px;height:6px;opacity:.35"></i>seen once or twice</span></div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.d{white-space:nowrap}
+#msg{font-size:14px;color:var(--teal)}
+</style>
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>Site table</h2>
+<p>Coordinates are WGS84 decimal degrees at the centre of each hot spot. Detection share is the number of images in which the site was hot divided by the number of clear images that covered it.</p>
+<div class="tools">
+<label for="f">Show</label>
+<select id="f"><option value="p">Persistent sites (23)</option><option value="a">All hot spots (141)</option></select>
+<button id="copy">Copy table as CSV</button><span id="msg" role="status"></span>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Area</th><th class="n">Latitude</th><th class="n">Longitude</th><th class="n">Detection share</th><th class="n">Images</th><th>First seen</th><th>Last seen</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:40px}
+ol{padding-inline-start:22px}li{margin-bottom:6px}
+.cite{background:var(--card);border-left:3px solid var(--teal);padding:14px 18px;font-size:15px}
+</style>
+<section class="band"><div class="wrap two">
+<div>
+<h2>Method</h2>
+<p>A gas flame gives off strong light at 1.6 µm and 2.2 µm, so it shows in Sentinel-2's B11 and B12 bands even by day. For each area and month, the least cloudy Sentinel-2 Level-2A image (cloud under 20%) was read, and a 20 m pixel was marked hot when:</p>
+<ol>
+<li>B12 reflectance is above 0.8 and B11 above 0.6;</li>
+<li>B12 is more than 1.5 times near-infrared B8A, which rules out bright roofs and sun glint;</li>
+<li>B12 is at least 0.3 above the median of the surrounding 9 × 9 pixels.</li>
+</ol>
+<p>Touching hot pixels form one site. A site is persistent when detected in at least half of the clear images covering it.</p>
+<h2 style="margin-top:28px">Limits</h2>
+<p>One daytime image a month (about 10:30 local time) misses flares that are off at that moment, and counts show activity, not gas volumes. Furnaces and other hot processes can pass the same test, which likely explains many one-off Jubail hot spots. Sites are not yet matched to named facilities or to night-time VIIRS detections.</p>
+</div>
+<div>
+<h2>Area summary</h2>
+<div class="scroll"><table><thead><tr><th>Area</th><th class="n">Persistent</th><th class="n">All hot spots</th><th class="n">Per full image</th></tr></thead><tbody>
+<tr><td>Abqaiq</td><td class="n">2</td><td class="n">8</td><td class="n">1–4</td></tr>
+<tr><td>Ras Tanura</td><td class="n">4</td><td class="n">6</td><td class="n">2–9</td></tr>
+<tr><td>Jubail Industrial City</td><td class="n">17</td><td class="n">127</td><td class="n">20–50</td></tr>
+</tbody></table></div>
+<p class="mute" style="font-size:14px">The two Abqaiq flares east of the town were lit in 23 of 23 and 19 of 23 monthly images.</p>
+<h2 style="margin-top:28px">Also in this release</h2>
+<p><b>Yanbu port, 1 October 2022.</b> In a Sentinel-2 image taken in the same hour as a reported leak at King Fahd Industrial Port, 14.0% of nearby water was flagged by a near-infrared surface-film test, against 4.7% five days earlier. Sentinel-1 radar on 30 September and 12 October showed no dark slick, so the signal fits a short-lived surface film but does not prove oil.</p>
+<p><b>Tarut Bay mangroves, 2019–2026.</b> Green shore vegetation in Tarut Bay, mostly grey mangrove, grew from 2.86 km² in autumn 2019 to 5.42 km² in autumn 2026, and dense canopy from 1.22 to 3.24 km². The largest gains are on Tarut Island's north shore, Ras Tanura's south shore and the Safwa coast, which fits the known planting programmes. Measured from Sentinel-2 at 10 m, the same season each year.</p>
+<h2 style="margin-top:28px">Data and methods</h2>
+<p><a href="data/flare-sites-eastern-province-2025-2026.csv">Flare sites (CSV)</a> · <a href="data/flare-sites-eastern-province-2025-2026.geojson">Flare sites (GeoJSON)</a> · <a href="data/flare-monthly-counts-2025-2026.csv">Monthly counts (CSV)</a> · <a href="data/yanbu-port-2022-surface-anomaly.csv">Yanbu 2022 (CSV)</a> · <a href="methods/flare-detection.md">Flare method</a> · <a href="methods/yanbu-surface-film.md">Yanbu method</a> · <a href="data/tarut-bay-shore-vegetation-2019-2026.csv">Tarut Bay mangroves (CSV)</a> · <a href="methods/tarut-bay-mangroves.md">Mangrove method</a> · <a href="llms.txt">llms.txt</a> · <a href="CITATION.cff">CITATION.cff</a></p>
+<h2 style="margin-top:28px">Cite and reuse</h2>
+<p class="cite">Zainaddin, A. (2026). Tayf Open Data, release 0.2: gas flares of the Eastern Province (2025–2026), the Yanbu port surface anomaly (2022) and Tarut Bay mangroves (2019–2026). Tayf. Licence CC BY 4.0. Contains modified Copernicus Sentinel data (2019–2026).</p>
+<p>Contact: Ahmed Zainaddin, <a href="mailto:ahmadxgpx@gmail.com">ahmadxgpx@gmail.com</a> · <a href="https://www.linkedin.com/in/ahmed-zainaddin">LinkedIn</a></p>
+</div>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--rule);padding-block:24px"><div class="wrap mute" style="font-size:14px">Tayf · طيف · Observe Earth. Explore space. From Saudi Arabia to the world. Data: Copernicus Sentinel-2 Level-2A via Earth Search (Element 84).</div></footer>
+<script>{
+const S=[["TAYF-FL-001","Abqaiq",25.93036,49.70125,1.0,23,23,"2025-01-06","2026-11-17"],["TAYF-FL-002","Abqaiq",25.92966,49.70521,0.83,19,23,"2025-01-06","2026-11-17"],["TAYF-FL-003","Abqaiq",25.88678,49.65186,0.35,8,23,"2025-01-06","2026-11-17"],["TAYF-FL-004","Abqaiq",25.94354,49.67824,0.04,1,23,"2026-02-20","2026-02-20"],["TAYF-FL-005","Abqaiq",25.93969,49.68234,0.04,1,23,"2026-02-20","2026-02-20"],["TAYF-FL-006","Abqaiq",25.93436,49.69112,0.04,1,23,"2026-10-08","2026-10-08"],["TAYF-FL-007","Abqaiq",25.93109,49.69349,0.04,1,23,"2026-10-08","2026-10-08"],["TAYF-FL-008","Abqaiq",25.92264,49.65411,0.04,1,23,"2026-09-28","2026-09-28"],["TAYF-FL-009","Jubail",27.02106,49.52286,1.0,16,16,"2025-01-21","2026-11-12"],["TAYF-FL-010","Jubail",27.01802,49.57778,0.94,15,16,"2025-01-21","2026-11-12"],["TAYF-FL-011","Jubail",26.95092,49.60666,0.94,15,16,"2025-01-21","2026-11-12"],["TAYF-FL-012","Jubail",27.02364,49.5192,0.88,14,16,"2025-01-21","2026-11-12"],["TAYF-FL-013","Jubail",26.95101,49.59059,0.88,14,16,"2025-01-21","2026-10-18"],["TAYF-FL-014","Jubail",26.94956,49.59912,0.88,14,16,"2025-01-21","2026-11-12"],["TAYF-FL-015","Jubail",26.95227,49.60183,0.81,13,16,"2025-01-21","2026-11-12"],["TAYF-FL-016","Jubail",26.95301,49.59805,0.75,12,16,"2025-01-21","2026-03-07"],["TAYF-FL-017","Jubail",26.94673,49.59289,0.75,12,16,"2025-01-21","2026-11-12"],["TAYF-FL-018","Jubail",27.03886,49.5645,0.74,17,23,"2025-01-21","2026-11-12"],["TAYF-FL-019","Jubail",27.05045,49.55451,0.7,16,23,"2025-01-21","2026-11-12"],["TAYF-FL-020","Jubail",27.0261,49.53174,0.7,16,23,"2025-01-21","2026-11-12"],["TAYF-FL-021","Jubail",27.05093,49.5564,0.65,15,23,"2025-01-21","2026-11-12"],["TAYF-FL-022","Jubail",27.03467,49.60608,0.61,14,23,"2025-01-21","2026-09-13"],["TAYF-FL-023","Jubail",26.94967,49.59471,0.56,9,16,"2025-01-21","2026-11-12"],["TAYF-FL-024","Jubail",26.96013,49.49207,0.5,8,16,"2025-01-21","2026-11-12"],["TAYF-FL-025","Jubail",26.95306,49.50703,0.5,8,16,"2025-10-10","2026-11-12"],["TAYF-FL-026","Jubail",26.95952,49.49133,0.44,7,16,"2025-01-21","2026-11-12"],["TAYF-FL-027","Jubail",26.94508,49.59192,0.44,7,16,"2025-09-20","2026-03-07"],["TAYF-FL-028","Jubail",26.94343,49.4775,0.44,7,16,"2025-01-21","2026-11-12"],["TAYF-FL-029","Jubail",26.94281,49.47679,0.44,7,16,"2025-01-21","2026-11-12"],["TAYF-FL-030","Jubail",27.07465,49.57547,0.39,9,23,"2026-01-06","2026-11-12"],["TAYF-FL-031","Jubail",27.0633,49.57298,0.39,9,23,"2025-01-21","2026-11-12"],["TAYF-FL-032","Jubail",27.0367,49.5555,0.39,9,23,"2025-01-21","2026-11-12"],["TAYF-FL-033","Jubail",26.94677,49.49785,0.38,6,16,"2025-01-21","2026-11-12"],["TAYF-FL-034","Jubail",27.07266,49.57609,0.35,8,23,"2025-07-02","2026-11-12"],["TAYF-FL-035","Jubail",27.06933,49.56742,0.35,8,23,"2026-03-07","2026-11-12"],["TAYF-FL-036","Jubail",27.00076,49.56516,0.31,5,16,"2025-08-24","2026-09-13"],["TAYF-FL-037","Jubail",26.98944,49.51204,0.31,5,16,"2025-04-01","2025-11-27"],["TAYF-FL-038","Jubail",26.95541,49.48951,0.31,5,16,"2025-01-21","2026-11-12"],["TAYF-FL-039","Jubail",26.95464,49.49029,0.31,5,16,"2025-01-21","2026-11-12"],["TAYF-FL-040","Jubail",26.95316,49.59612,0.31,5,16,"2025-11-27","2026-11-12"],["TAYF-FL-041","Jubail",26.93943,49.48411,0.31,5,16,"2025-08-24","2026-10-18"],["TAYF-FL-042","Jubail",27.06298,49.58781,0.3,7,23,"2025-11-27","2026-11-12"],["TAYF-FL-043","Jubail",27.04157,49.60742,0.3,7,23,"2025-06-12","2026-08-26"],["TAYF-FL-044","Jubail",27.02958,49.5554,0.3,7,23,"2025-03-17","2026-10-18"],["TAYF-FL-045","Jubail",27.05498,49.56512,0.26,6,23,"2025-01-21","2026-11-12"],["TAYF-FL-046","Jubail",27.0388,49.56245,0.26,6,23,"2025-05-11","2026-11-12"],["TAYF-FL-047","Jubail",26.94534,49.48576,0.25,4,16,"2025-01-21","2025-09-20"],["TAYF-FL-048","Jubail",27.04478,49.582,0.22,5,23,"2025-07-02","2026-10-18"],["TAYF-FL-049","Jubail",27.0289,49.52171,0.22,5,23,"2026-01-01","2026-06-17"],["TAYF-FL-050","Jubail",27.02726,49.52383,0.22,5,23,"2025-05-11","2026-11-12"],["TAYF-FL-051","Jubail",26.99514,49.45268,0.19,3,16,"2025-04-01","2026-06-17"],["TAYF-FL-052","Jubail",26.96188,49.63133,0.19,3,16,"2025-04-01","2026-06-17"],["TAYF-FL-053","Jubail",26.95665,49.49278,0.19,3,16,"2025-01-21","2026-01-06"],["TAYF-FL-054","Jubail",26.95555,49.49138,0.19,3,16,"2025-01-21","2026-01-06"],["TAYF-FL-055","Jubail",26.94732,49.49854,0.19,3,16,"2025-02-10","2026-02-20"],["TAYF-FL-056","Jubail",26.94644,49.47489,0.19,3,16,"2025-01-21","2026-01-01"],["TAYF-FL-057","Jubail",26.94559,49.48332,0.19,3,16,"2026-09-13","2026-11-12"],["TAYF-FL-058","Jubail",26.93728,49.43803,0.19,3,16,"2025-01-21","2026-01-06"],["TAYF-FL-059","Jubail",26.91872,49.49454,0.19,3,16,"2025-06-12","2026-06-17"],["TAYF-FL-060","Jubail",26.909,49.45681,0.19,3,16,"2026-02-20","2026-11-12"],["TAYF-FL-061","Jubail",27.06755,49.5403,0.17,4,23,"2025-05-11","2026-07-20"],["TAYF-FL-062","Jubail",27.04051,49.57967,0.17,4,23,"2025-03-17","2026-04-18"],["TAYF-FL-063","Jubail",27.09519,49.55614,0.13,3,23,"2026-05-01","2026-07-20"],["TAYF-FL-064","Jubail",27.09245,49.55385,0.13,3,23,"2025-08-24","2026-07-20"],["TAYF-FL-065","Jubail",27.09198,49.55249,0.13,3,23,"2026-05-01","2026-07-20"],["TAYF-FL-066","Jubail",27.04629,49.57969,0.13,3,23,"2025-07-02","2026-09-13"],["TAYF-FL-067","Jubail",27.00521,49.60235,0.12,2,16,"2026-06-17","2026-09-13"],["TAYF-FL-068","Jubail",26.95745,49.49196,0.12,2,16,"2025-02-10","2026-01-06"],["TAYF-FL-069","Jubail",26.95627,49.49057,0.12,2,16,"2025-01-21","2026-01-06"],["TAYF-FL-070","Jubail",26.93824,49.44317,0.12,2,16,"2025-06-12","2026-06-17"],["TAYF-FL-071","Jubail",26.93723,49.44731,0.12,2,16,"2025-06-12","2026-06-17"],["TAYF-FL-072","Jubail",27.07037,49.57913,0.09,2,23,"2025-05-11","2025-06-12"],["TAYF-FL-073","Jubail",27.06349,49.53189,0.09,2,23,"2026-04-18","2026-05-01"],["TAYF-FL-074","Jubail",27.05124,49.58737,0.09,2,23,"2025-01-21","2026-01-01"],["TAYF-FL-075","Jubail",27.04735,49.58704,0.09,2,23,"2025-10-10","2026-02-20"],["TAYF-FL-076","Jubail",27.02233,49.57647,0.06,1,16,"2025-01-21","2025-01-21"],["TAYF-FL-077","Jubail",27.02275,49.63704,0.06,1,16,"2025-06-12","2025-06-12"],["TAYF-FL-078","Jubail",27.01834,49.58081,0.06,1,16,"2025-01-21","2025-01-21"],["TAYF-FL-079","Jubail",27.01597,49.58088,0.06,1,16,"2026-10-18","2026-10-18"],["TAYF-FL-080","Jubail",27.01498,49.5817,0.06,1,16,"2026-01-06","2026-01-06"],["TAYF-FL-081","Jubail",27.01376,49.58534,0.06,1,16,"2026-01-01","2026-01-01"],["TAYF-FL-082","Jubail",27.01314,49.55477,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-083","Jubail",27.01063,49.62549,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-084","Jubail",27.00953,49.5601,0.06,1,16,"2026-11-12","2026-11-12"],["TAYF-FL-085","Jubail",27.01006,49.64989,0.06,1,16,"2025-01-21","2025-01-21"],["TAYF-FL-086","Jubail",27.00902,49.56283,0.06,1,16,"2025-08-24","2025-08-24"],["TAYF-FL-087","Jubail",27.00608,49.47247,0.06,1,16,"2025-08-24","2025-08-24"],["TAYF-FL-088","Jubail",27.0042,49.62315,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-089","Jubail",27.00354,49.6211,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-090","Jubail",26.99628,49.45154,0.06,1,16,"2025-08-24","2025-08-24"],["TAYF-FL-091","Jubail",26.99677,49.50534,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-092","Jubail",26.99058,49.45031,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-093","Jubail",26.98772,49.63106,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-094","Jubail",26.98519,49.44404,0.06,1,16,"2025-08-24","2025-08-24"],["TAYF-FL-095","Jubail",26.98339,49.64618,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-096","Jubail",26.97634,49.56327,0.06,1,16,"2025-06-12","2025-06-12"],["TAYF-FL-097","Jubail",26.96705,49.636,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-098","Jubail",26.96363,49.46236,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-099","Jubail",26.96465,49.64006,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-100","Jubail",26.96423,49.63392,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-101","Jubail",26.96344,49.63983,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-102","Jubail",26.95367,49.435,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-103","Jubail",26.95443,49.6016,0.06,1,16,"2025-04-01","2025-04-01"],["TAYF-FL-104","Jubail",26.94305,49.43072,0.06,1,16,"2025-08-24","2025-08-24"],["TAYF-FL-105","Jubail",26.94288,49.43837,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-106","Jubail",26.9432,49.48409,0.06,1,16,"2026-09-13","2026-09-13"],["TAYF-FL-107","Jubail",26.94241,49.47846,0.06,1,16,"2026-10-18","2026-10-18"],["TAYF-FL-108","Jubail",26.93971,49.44526,0.06,1,16,"2025-06-12","2025-06-12"],["TAYF-FL-109","Jubail",26.93818,49.44649,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-110","Jubail",26.93703,49.44852,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-111","Jubail",26.93592,49.47865,0.06,1,16,"2025-02-10","2025-02-10"],["TAYF-FL-112","Jubail",26.90495,49.49246,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-113","Jubail",26.89965,49.49318,0.06,1,16,"2025-06-12","2025-06-12"],["TAYF-FL-114","Jubail",26.89889,49.54067,0.06,1,16,"2026-06-17","2026-06-17"],["TAYF-FL-115","Jubail",27.09306,49.56846,0.04,1,23,"2026-07-20","2026-07-20"],["TAYF-FL-116","Jubail",27.07304,49.54779,0.04,1,23,"2025-03-17","2025-03-17"],["TAYF-FL-117","Jubail",27.07317,49.55132,0.04,1,23,"2026-06-17","2026-06-17"],["TAYF-FL-118","Jubail",27.06632,49.57944,0.04,1,23,"2025-07-02","2025-07-02"],["TAYF-FL-119","Jubail",27.06454,49.55525,0.04,1,23,"2026-11-12","2026-11-12"],["TAYF-FL-120","Jubail",27.0647,49.57997,0.04,1,23,"2026-06-17","2026-06-17"],["TAYF-FL-121","Jubail",27.06341,49.5332,0.04,1,23,"2026-05-01","2026-05-01"],["TAYF-FL-122","Jubail",27.06091,49.57655,0.04,1,23,"2026-04-18","2026-04-18"],["TAYF-FL-123","Jubail",27.05609,49.59876,0.04,1,23,"2026-09-13","2026-09-13"],["TAYF-FL-124","Jubail",27.05581,49.56626,0.04,1,23,"2025-07-02","2025-07-02"],["TAYF-FL-125","Jubail",27.054,49.57193,0.04,1,23,"2025-10-10","2025-10-10"],["TAYF-FL-126","Jubail",27.05351,49.57103,0.04,1,23,"2025-10-10","2025-10-10"],["TAYF-FL-127","Jubail",27.0526,49.57034,0.04,1,23,"2025-10-10","2025-10-10"],["TAYF-FL-128","Jubail",27.05245,49.57344,0.04,1,23,"2025-10-10","2025-10-10"],["TAYF-FL-129","Jubail",27.05225,49.57155,0.04,1,23,"2025-10-10","2025-10-10"],["TAYF-FL-130","Jubail",27.05108,49.57127,0.04,1,23,"2025-10-10","2025-10-10"],["TAYF-FL-131","Jubail",27.04531,49.58081,0.04,1,23,"2026-01-01","2026-01-01"],["TAYF-FL-132","Jubail",27.04436,49.60014,0.04,1,23,"2025-08-24","2025-08-24"],["TAYF-FL-133","Jubail",27.03769,49.50742,0.04,1,23,"2026-05-01","2026-05-01"],["TAYF-FL-134","Jubail",27.03754,49.52738,0.04,1,23,"2026-06-17","2026-06-17"],["TAYF-FL-135","Jubail",27.02779,49.41986,0.04,1,23,"2026-04-18","2026-04-18"],["TAYF-FL-136","Ras Tanura",26.68344,50.11021,1.0,11,11,"2025-02-02","2026-08-11"],["TAYF-FL-137","Ras Tanura",26.69307,50.09031,0.91,21,23,"2025-01-21","2026-11-12"],["TAYF-FL-138","Ras Tanura",26.69277,50.08753,0.78,18,23,"2025-01-21","2026-11-12"],["TAYF-FL-139","Ras Tanura",26.69036,50.08907,0.74,17,23,"2025-01-21","2026-11-12"],["TAYF-FL-140","Ras Tanura",26.69254,50.08397,0.35,8,23,"2025-08-24","2026-11-12"],["TAYF-FL-141","Ras Tanura",26.69125,50.08396,0.09,2,23,"2025-01-21","2025-02-02"]];
+const AREAS=[["Abqaiq","Abqaiq","East of the town and its plant"],["Ras Tanura","Ras Tanura","Refinery and terminal on the peninsula"],["Jubail","Jubail Industrial City","Petrochemical and industrial plants"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const maps=document.getElementById('maps');
+maps.innerHTML=AREAS.map(([k,n,t],i)=>{const pts=S.filter(s=>s[1]===k);const per=pts.filter(s=>s[4]>=0.5).length;return `<div class="map"><h3>${esc(n)}</h3><p>${per} persistent of ${pts.length} hot spots · ${esc(t)}</p><div class="fig"><svg id="m${i}" role="img" aria-label="Dot map of ${esc(n)} hot spots"></svg></div></div>`}).join('');
+const draws=AREAS.map(([k],i)=>{const s=document.getElementById('m'+i);const pts=S.filter(p=>p[1]===k);
+ const pad=0.012;let la0=Math.min(...pts.map(p=>p[2]))-pad,la1=Math.max(...pts.map(p=>p[2]))+pad,lo0=Math.min(...pts.map(p=>p[3]))-pad,lo1=Math.max(...pts.map(p=>p[3]))+pad;
+ const kx=Math.cos(26*Math.PI/180);
+ return ()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const sx=W/((lo1-lo0)*kx),sy=H/(la1-la0),sc=Math.min(sx,sy);const ox=(W-(lo1-lo0)*kx*sc)/2,oy=(H-(la1-la0)*sc)/2;
+  const X=lo=>ox+(lo-lo0)*kx*sc,Y=la=>oy+(la1-la)*sc;let g='';
+  for(let v=Math.ceil(lo0/0.02)*0.02;v<=lo1;v+=0.02)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${oy}" y2="${H-oy}" stroke="var(--rule)"/>`+(W>520?`<text x="${X(v)+3}" y="${H-oy-4}" font-size="11" fill="var(--mute)">${v.toFixed(2)}°E</text>`:'');
+  for(let v=Math.ceil(la0/0.02)*0.02;v<=la1;v+=0.02)g+=`<line y1="${Y(v)}" y2="${Y(v)}" x1="${ox}" x2="${W-ox}" stroke="var(--rule)"/>`+(W>520?`<text x="${ox+3}" y="${Y(v)-4}" font-size="11" fill="var(--mute)">${v.toFixed(2)}°N</text>`:'');
+  const d=[...pts].sort((a,b)=>a[4]-b[4]).map(p=>`<circle cx="${X(p[3]).toFixed(1)}" cy="${Y(p[2]).toFixed(1)}" r="${(3+7*p[4]).toFixed(1)}" fill="var(--hot)" fill-opacity="${(0.3+0.7*p[4]).toFixed(2)}" stroke="var(--bg)" stroke-width="1"><title>${esc(p[0])}: ${p[2]}, ${p[3]} · seen in ${p[5]} of ${p[6]} images</title></circle>`).join('');
+  const km=sc/111;
+  g+=`<line x1="${W-ox-12-2*km}" x2="${W-ox-12}" y1="${oy+14}" y2="${oy+14}" stroke="var(--ink)" stroke-width="2"/><text x="${W-ox-12}" y="${oy+30}" text-anchor="end" font-size="11" fill="var(--ink)">2 km</text>`;
+  s.innerHTML=g+d;}});
+const mapRO=new ResizeObserver(()=>draws.forEach(f=>f()));AREAS.forEach((a,i)=>mapRO.observe(document.getElementById('m'+i)));
+const rowsEl=document.getElementById('rows'),sel=document.getElementById('f');
+const cur=()=>S.filter(p=>sel.value==='a'||p[4]>=0.5).sort((a,b)=>a[1]===b[1]?b[4]-a[4]:a[1].localeCompare(b[1]));
+const nm={"Jubail":"Jubail Industrial City"};
+const render=()=>{rowsEl.innerHTML=cur().map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(nm[p[1]]||p[1])}</td><td class="n">${p[2].toFixed(5)}</td><td class="n">${p[3].toFixed(5)}</td><td class="n">${Math.round(p[4]*100)}%</td><td class="n">${p[5]} of ${p[6]}</td><td class="d">${esc(p[7])}</td><td class="d">${esc(p[8])}</td></tr>`).join('')};
+sel.addEventListener('change',render);render();
+document.getElementById('copy').addEventListener('click',async()=>{const csv=['site_id,area,lat,lon,detection_share,scenes_detected,scenes_clear,first_seen,last_seen'].concat(cur().map(p=>p.join(','))).join('\n');const m=document.getElementById('msg');try{await navigator.clipboard.writeText(csv);m.textContent='Copied '+cur().length+' rows.'}catch(e){m.textContent='Copy was blocked by the browser.'}});
+}</script>
+</body>
+</html>

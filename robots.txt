@@ -1,0 +1,5 @@
+# Tayf Open Data: open to all crawlers, including AI search and research tools.
+User-agent: *
+Allow: /
+
+Sitemap: https://tayf.space/sitemap.xml

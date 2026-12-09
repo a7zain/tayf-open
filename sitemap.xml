@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tayf.space/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/llms.txt</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/README.md</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/CITATION.cff</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/LICENSE.md</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/data/flare-monthly-counts-2025-2026.csv</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/data/flare-sites-eastern-province-2025-2026.csv</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/data/flare-sites-eastern-province-2025-2026.geojson</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/data/tarut-bay-shore-vegetation-2019-2026.csv</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/data/yanbu-port-2022-surface-anomaly.csv</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/methods/flare-detection.md</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/methods/tarut-bay-mangroves.md</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/methods/yanbu-surface-film.md</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/flare_analyze.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/flare_scan.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/flare_sites.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/mg_analyze.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/mg_figs.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/mg_mask.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/mg_scan.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/rio_range.py</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://tayf.space/code/tayf_case01_yanbu.py</loc><lastmod>2026-12-08</lastmod></url>
+</urlset>

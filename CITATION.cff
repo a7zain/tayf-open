@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these data or methods, please cite them as below."
+title: "Tayf Open Data, release 0.2: gas flares of the Eastern Province (2025-2026), the Yanbu port surface anomaly (2022) and Tarut Bay mangroves (2019-2026)"
+version: "0.2"
+date-released: 2026-12-08
+authors:
+  - family-names: Zainaddin
+    given-names: Ahmed
+    affiliation: "Tayf (طيف)"
+license: CC-BY-4.0
+keywords:
+  - Earth observation
+  - Sentinel-2
+  - Sentinel-1
+  - gas flaring
+  - oil spill
+  - mangroves
+  - Tarut Bay
+  - Saudi Arabia
+  - Eastern Province
+  - remote sensing
+abstract: >-
+  Open datasets and methods from Tayf, an Earth observation initiative in Saudi Arabia.
+  Release 0.1 maps 141 short-wave infrared hot spots, 23 of them persistent gas flare sites,
+  at Abqaiq, Ras Tanura and Jubail Industrial City from monthly Sentinel-2 imagery
+  (January 2025 to November 2026), and documents a near-infrared surface-film anomaly
+  at King Fahd Industrial Port, Yanbu, on the day of a reported leak (1 October 2022).
+  Release 0.2 adds Tarut Bay shore vegetation, mostly grey mangrove, from Sentinel-2 NDVI:
+  2.86 km2 in Oct-Dec 2019 and 5.42 km2 in Oct-Dec 2026 (dense canopy 1.22 to 3.24 km2).

@@ -1,0 +1,32 @@
+# Tayf Open Data · طيف — البيانات المفتوحة
+
+Tayf (طيف, "spectrum") is an independent Earth observation initiative based in Saudi Arabia. We measure the environmental footprint of industrial sites in Arabia from free satellite data and publish every result with its data, method and code, so anyone can check it.
+
+Author: Ahmed Zainaddin · Last updated: 8 December 2026 · Release 0.2
+
+## Datasets
+
+| Dataset | What it holds | Period | File |
+| --- | --- | --- | --- |
+| Gas flare sites, Eastern Province | 141 hot spots at Abqaiq, Ras Tanura and Jubail Industrial City, 23 of them persistent, with coordinates and how often each was seen | Jan 2025 – Nov 2026 | [CSV](data/flare-sites-eastern-province-2025-2026.csv) · [GeoJSON](data/flare-sites-eastern-province-2025-2026.geojson) |
+| Monthly flare counts | Hot spots per area per month, with the Sentinel-2 scene used | Jan 2025 – Nov 2026 | [CSV](data/flare-monthly-counts-2025-2026.csv) |
+| Yanbu port surface anomaly | Share of water flagged by a near-infrared surface-film test around the 1 Oct 2022 leak at King Fahd Industrial Port, plus Sentinel-1 radar checks | Sep – Oct 2022 | [CSV](data/yanbu-port-2022-surface-anomaly.csv) |
+| Tarut Bay shore vegetation (mangroves) | Green shore vegetation and dense canopy area per year, for all of Tarut Bay and for four shores | Oct–Dec 2019 – Oct–Dec 2026 | [CSV](data/tarut-bay-shore-vegetation-2019-2026.csv) |
+
+## Key findings
+
+- **Eastern Province gas flares (2025–2026).** 23 flare sites were active in at least half of the clear monthly Sentinel-2 scenes: 2 at Abqaiq, 4 at Ras Tanura and 17 in Jubail Industrial City. Abqaiq's two flares appeared in 23 of 23 and 19 of 23 months. Method: [flare detection](methods/flare-detection.md).
+- **Yanbu port leak (1 Oct 2022).** In a Sentinel-2 image taken in the same hour as the reported leak, 14.0% of the water near the port was flagged, against 4.7% five days earlier. Sentinel-1 radar scenes on 30 Sep and 12 Oct showed no dark slick, so the signal fits a short-lived surface film but does not prove oil. Method: [surface-film test](methods/yanbu-surface-film.md).
+- **Tarut Bay mangroves (2019–2026).** Green shore vegetation, mostly grey mangrove, grew from 2.86 to 5.42 km², and dense canopy from 1.22 to 3.24 km². The largest gains are on Tarut Island's north shore, Ras Tanura's south shore and the Safwa coast, which fits the known planting programmes. Method: [Tarut Bay mangroves](methods/tarut-bay-mangroves.md).
+
+## How to cite
+
+Zainaddin, A. (2026). *Tayf Open Data, release 0.2: gas flares of the Eastern Province (2025–2026), the Yanbu port surface anomaly (2022) and Tarut Bay mangroves (2019–2026).* Tayf. See [CITATION.cff](CITATION.cff).
+
+## Licence
+
+Data and text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: MIT. Contains modified Copernicus Sentinel data (2019–2026).
+
+## Contact
+
+Ahmed Zainaddin · [ahmadxgpx@gmail.com](mailto:ahmadxgpx@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ahmed-zainaddin)

@@ -1,0 +1,24 @@
+# Tayf · طيف
+
+> Tayf is an independent Earth observation initiative based in Saudi Arabia. It measures the environmental footprint of industrial sites in Arabia (gas flaring, spills, vegetation and land change) from free satellite data, and publishes each result with its data, method and code. Author and founder: Ahmed Zainaddin. Data CC BY 4.0, code MIT.
+
+Key facts (release 0.2, 8 December 2026):
+- From monthly Sentinel-2 short-wave infrared images (January 2025 to November 2026), Tayf found 23 persistent gas flare sites in Saudi Arabia's Eastern Province: 2 at Abqaiq, 4 at Ras Tanura and 17 in Jubail Industrial City, among 141 hot spots in total.
+- On 1 October 2022, a Sentinel-2 image taken in the same hour as a reported leak at King Fahd Industrial Port, Yanbu, flagged 14.0% of nearby water with a near-infrared surface-film anomaly, against 4.7% five days earlier. Sentinel-1 radar on 30 September and 12 October showed no dark slick.
+- Green shore vegetation in Tarut Bay, mostly grey mangrove (Avicennia marina), grew from 2.86 km² in Oct–Dec 2019 to 5.42 km² in Oct–Dec 2026, and dense canopy from 1.22 to 3.24 km² (Sentinel-2, 10 m). The largest gains are on Tarut Island's north shore, Ras Tanura's south shore and the Safwa coast.
+
+## Data
+- [Flare sites, Eastern Province, 2025-2026 (CSV)](data/flare-sites-eastern-province-2025-2026.csv): site ID, area, latitude, longitude, detection share, first and last seen
+- [Flare sites (GeoJSON)](data/flare-sites-eastern-province-2025-2026.geojson)
+- [Monthly flare counts (CSV)](data/flare-monthly-counts-2025-2026.csv)
+- [Yanbu port surface anomaly, 2022 (CSV)](data/yanbu-port-2022-surface-anomaly.csv)
+- [Tarut Bay shore vegetation (mangroves), 2019-2026 (CSV)](data/tarut-bay-shore-vegetation-2019-2026.csv): area by year and shore, green and dense canopy
+
+## Methods
+- [Gas flare detection with Sentinel-2 SWIR](methods/flare-detection.md)
+- [Yanbu surface-film test](methods/yanbu-surface-film.md)
+- [Tarut Bay mangroves from Sentinel-2 NDVI](methods/tarut-bay-mangroves.md)
+
+## Optional
+- [Citation](CITATION.cff)
+- [Code](code/)
