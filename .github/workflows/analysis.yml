@@ -7,7 +7,7 @@ on:
       job:
         description: "Which analysis to run"
         type: choice
-        options: [flare-test, flare-full, redsea-scout, redsea-change, redsea-years]
+        options: [flare-test, flare-full, flare-monitor, flare-monitor-backfill, redsea-scout, redsea-change, redsea-years]
         default: flare-test
 permissions:
   contents: write
@@ -30,6 +30,21 @@ jobs:
         if: inputs.job == 'flare-full'
         working-directory: code
         run: python flare_scan.py full
+      - name: Flare monitor, previous month
+        if: inputs.job == 'flare-monitor'
+        working-directory: code
+        run: python flare_monitor.py
+      - name: Flare monitor, every month since January 2025
+        if: inputs.job == 'flare-monitor-backfill'
+        working-directory: code
+        run: |
+          python - <<'PY'
+          import datetime as dt, subprocess
+          y, m = 2025, 1; t = dt.date.today()
+          while (y, m) < (t.year, t.month):
+              subprocess.run(["python", "flare_monitor.py", f"{y}-{m:02d}"], check=False)
+              y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+          PY
       - name: Red Sea mangroves, scout (2026 only)
         if: inputs.job == 'redsea-scout'
         working-directory: code
@@ -42,7 +57,7 @@ jobs:
         if: always()
         run: |
           B="results/${{ inputs.job }}-${{ github.run_id }}"
-          mkdir -p /tmp/out && cp code/*.json code/*.csv code/*.png /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out && cp code/*.json code/*.csv code/*.png data/flare-monitor-*.csv /tmp/out/ 2>/dev/null || true
           git config user.name "tayf-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan "$B" && git rm -rqf . && git clean -fdxq && cp /tmp/out/* . 2>/dev/null || true
           git add -A && git commit -qm "Results: ${{ inputs.job }} (run ${{ github.run_id }})" && git push -q origin "$B"
