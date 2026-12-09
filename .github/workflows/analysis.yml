@@ -10,7 +10,7 @@ on:
         options: [flare-test, flare-full]
         default: flare-test
 permissions:
-  contents: read
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -29,6 +29,13 @@ jobs:
         if: inputs.job == 'flare-full'
         working-directory: code
         run: python flare_scan.py full
+      - name: Save results to a results branch
+        run: |
+          B="results/${{ inputs.job }}-${{ github.run_id }}"
+          mkdir -p /tmp/out && cp code/*.json code/*.csv code/*.png /tmp/out/ 2>/dev/null || true
+          git config user.name "tayf-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$B" && git rm -rqf . && cp /tmp/out/* . 2>/dev/null || true
+          git add -A && git commit -qm "Results: ${{ inputs.job }} (run ${{ github.run_id }})" && git push -q origin "$B"
       - uses: actions/upload-artifact@v4
         with:
           name: results-${{ inputs.job }}
