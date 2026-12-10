@@ -2,3 +2,5 @@ site,lon_min,lat_min,lon_max,lat_max,tile,cropped_km2_2017_18,cropped_km2_2025_2
 Al Jouf (Tabarjal and Basita),38.05,30.3,38.45,30.62,37RDP,210.3,134.9,-36,80.7,24.98,119.6
 Tabuk,36.45,28.45,36.85,28.75,37RBM,76.5,65.4,-15,17.01,11.56,57.35
 Wadi Ad-Dawasir,44.7,20.25,45.1,20.6,38QMH,340.2,288.3,-15,74.66,33.78,264.67
+Qassim west (Buraydah and Unaizah),43.55,26.05,43.95,26.4,38RLQ,203.2,229.0,13,44.23,59.47,162.61
+Qassim east (Al Bukayriyah side),44.05,26.15,44.45,26.5,38RMQ,16.6,27.3,64,2.52,8.34,13.91
