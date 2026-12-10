@@ -19,6 +19,7 @@ Key facts (release 0.3, 9 December 2026):
 - [Coastline change at six Saudi coastal sites, 2017-2026 (CSV)](data/coastal-change-2017-2026.csv): sea turned land and land turned sea by site and year
 - [Solar plant array area by year, 2018-2026 (CSV)](data/solar-plants-2018-2026.csv): Sakaka, Sudair, Al Shuaibah
 - [Irrigated farmland by year, 2017-2026 (CSV)](data/desert-farms-2017-2026.csv): cropped area under centre pivots at Al Jouf, Tabuk, Wadi Ad-Dawasir
+- [The Line earthworks by summer, 2019-2026 (CSV)](data/the-line-earthworks-2019-2026.csv): changed ground within 2 km of NEOM's The Line, by segment
 - [Yanbu port surface anomaly, 2022 (CSV)](data/yanbu-port-2022-surface-anomaly.csv)
 - [Tarut Bay shore vegetation (mangroves), 2019-2026 (CSV)](data/tarut-bay-shore-vegetation-2019-2026.csv): area by year and shore, green and dense canopy
 - [Red Sea shore vegetation (mangroves), six sites, 2019-2026 (CSV)](data/red-sea-shore-vegetation-2019-2026.csv): area by year and site, with scene dates
@@ -32,6 +33,7 @@ Key facts (release 0.3, 9 December 2026):
 - [Case Study 05: Land from the sea: six Saudi coastal sites, 2017–2026](https://tayf.space/case-studies/coastal-reclamation/)
 - [Case Study 06: Saudi solar plants from space, 2018–2026](https://tayf.space/case-studies/solar-plants/)
 - [Case Study 07: Saudi desert farms from space, 2017–2026](https://tayf.space/case-studies/desert-farms/)
+- [Case Study 08: The Line from space: NEOM's earthworks, 2019–2026](https://tayf.space/case-studies/the-line-earthworks/)
 
 ## Methods
 - [Gas flare detection with Sentinel-2 SWIR](methods/flare-detection.md)
@@ -41,6 +43,7 @@ Key facts (release 0.3, 9 December 2026):
 - [Coastline change from Sentinel-2 NDWI](methods/coastal-reclamation.md)
 - [Solar plant build-out from Sentinel-2](methods/solar-plants.md)
 - [Irrigated farmland from Sentinel-2 NDVI](methods/desert-farms.md)
+- [The Line earthworks from Sentinel-2](methods/the-line-earthworks.md)
 
 ## Optional
 - [Citation](CITATION.cff)
