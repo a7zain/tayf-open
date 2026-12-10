@@ -6,6 +6,7 @@ to six clearest scenes, read at 20 m. Changed: red (B04) or SWIR-1 (B11) differs
 2018 (since 2018) or from the summer before (new). Pixels green (NDVI > 0.3) in any summer are left out, so
 farms and parks switching on and off do not count; water (blue >= red) is left out too. Patches under 2 ha
 are dropped.
+Also records the green area each summer (NDVI > 0.3, patches of at least 2 ha), used for the Green Riyadh check.
 Usage: python urban.py site <i>"""
 import sys, json, time, collections, numpy as np, pystac_client
 from scipy import ndimage
@@ -92,11 +93,12 @@ def run(i):
     for y in ys:
         out["years"][y] = dict(dates=C[y]["dates"],
                                changed_since_base_km2=round(dist[y].sum() * px / 100, 2) if y in dist else None,
-                               new_change_km2=round(act[y].sum() * px / 100, 2) if y in act else None)
+                               new_change_km2=round(act[y].sum() * px / 100, 2) if y in act else None,
+                               green_km2=round(clean(np.nan_to_num(C[y]["ndvi"]) > 0.3).sum() * px / 100, 2))
     out["land_km2"] = round(land.sum() * px / 100, 1)
     slug = f"urban_{i + 1}"
     json.dump(out, open(f"{slug}.json", "w"), indent=1)
-    np.savez_compressed(f"{slug}_maps.npz", land=land, **{f"rgb_{y}": C[y]["rgb"] for y in ys},
+    np.savez_compressed(f"{slug}_maps.npz", land=land, **{f"rgb_{y}": C[y]["rgb"] for y in ys}, **{f"green_{y}": np.nan_to_num(C[y]["ndvi"]) > 0.3 for y in ys},
                         **{f"dist_{y}": dist[y] for y in dist}, **{f"act_{y}": act[y] for y in act})
     fig, ax = plt.subplots(1, 3, figsize=(16, 8))
     ax[0].imshow(C[BASE]["rgb"]); ax[0].set_title(f"{name}: {BASE}")
