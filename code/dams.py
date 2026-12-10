@@ -1,0 +1,80 @@
+"""Case Study 09 (first pass): water in Saudi dam reservoirs from Sentinel-2 L2A, 2017-2026.
+Author: Ahmed Zainaddin (Tayf).
+Per site: a wide box around the dam's approximate location. All scenes with cloud < 10% on the best tile,
+at most one per month (the clearest), read at 60 m. Water: MNDWI = (green - SWIR1) / (green + SWIR1) > 0.
+The reservoir is the largest group of pixels that are water in at least 5% of the scenes and does not touch
+the box edge (which drops the sea and rivers running out of the box). Its outline is grown by 120 m.
+For each scene whose valid pixels cover at least 90% of that outline, the water area inside it is recorded.
+Usage: python dams.py site <i>"""
+import sys, json, time, collections, numpy as np, pystac_client
+from scipy import ndimage
+from rio_range import read
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+
+SITES = {  # wide boxes, lon_min, lat_min, lon_max, lat_max
+    "King Fahd Dam, Wadi Bisha":  [42.40, 19.45, 42.85, 19.90],
+    "Baysh Dam":                  [42.55, 17.35, 43.05, 17.85],
+    "Wadi Jazan Dam":             [42.60, 16.80, 43.10, 17.25],
+    "Hali Dam":                   [41.30, 18.55, 41.80, 19.05],
+    "Najran Valley Dam":          [43.85, 17.35, 44.30, 17.75],
+    "Rabigh Dam":                 [39.20, 22.70, 39.65, 23.10],
+}
+cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
+PX = 60
+
+def rd(href, bbox, shape):
+    for k in range(3):
+        try: return read(href, bbox, out_shape=shape)[0].astype("f4") * 1e-4
+        except Exception as e: err = e; time.sleep(3)
+    raise err
+
+def run(i):
+    name, bbox = list(SITES.items())[i]
+    its = list(cat.search(collections=["sentinel-2-l2a"], bbox=bbox, datetime="2017-01-01/2026-11-30",
+                          query={"eo:cloud_cover": {"lt": 10}}, max_items=3000).items())
+    its = [it for it in its if it.assets["swir16"].href.startswith("http")]
+    from shapely.geometry import shape as shp, box
+    B = box(*bbox); cov = collections.defaultdict(list)
+    for it in its: cov[it.properties.get("s2:mgrs_tile") or it.id.split("_")[1]].append(shp(it.geometry).intersection(B).area / B.area)
+    tile = max(cov, key=lambda t: (round(np.median(cov[t]), 1), len(cov[t])))
+    print(name, "tiles", {t: (round(float(np.median(c)), 2), len(c)) for t, c in cov.items()}, "->", tile, flush=True)
+    month = {}
+    for it in sorted([it for it in its if (it.properties.get("s2:mgrs_tile") or it.id.split("_")[1]) == tile], key=lambda i: i.properties["eo:cloud_cover"]):
+        k = it.datetime.strftime("%Y-%m")
+        if k not in month: month[k] = it
+    W = int((bbox[2] - bbox[0]) * 111320 * np.cos(np.radians((bbox[1] + bbox[3]) / 2)) / PX); H = int((bbox[3] - bbox[1]) * 110570 / PX)
+    dates, M, V = [], [], []
+    for k in sorted(month):
+        it = month[k]
+        try: g = rd(it.assets["green"].href, bbox, (H, W)); s = rd(it.assets["swir16"].href, bbox, (H, W))
+        except Exception as e: print("skip", it.id, str(e)[:60], flush=True); continue
+        v = (g > 0) & (s > 0)
+        with np.errstate(invalid="ignore", divide="ignore"): w = v & ((g - s) / (g + s) > 0)
+        dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v)
+        print(k, round(w.sum() * PX * PX / 1e6, 2), flush=True)
+    M = np.array(M); V = np.array(V)
+    freq = M.sum(0) / np.maximum(V.sum(0), 1)
+    lab, n = ndimage.label(freq >= 0.05)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    best = max([j for j in range(1, n + 1) if j not in edge], key=lambda j: sizes[j - 1], default=None)
+    out = dict(site=name, bbox=bbox, tile=tile, pixel_m=PX, scenes=len(dates), series=[])
+    if best is None: print("no reservoir found"); json.dump(out, open(f"dam_{i}.json", "w"), indent=1); return
+    res = ndimage.binary_dilation(lab == best, iterations=2)
+    ys, xs = np.where(res)
+    out["reservoir_bbox"] = [round(bbox[0] + (xs.min()) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - (ys.max() + 1) * (bbox[3] - bbox[1]) / H, 4),
+                             round(bbox[0] + (xs.max() + 1) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - ys.min() * (bbox[3] - bbox[1]) / H, 4)]
+    out["outline_km2"] = round(res.sum() * PX * PX / 1e6, 2)
+    for d, w, v in zip(dates, M, V):
+        if (v & res).sum() / res.sum() < 0.9: continue
+        out["series"].append([d, round((w & res).sum() * PX * PX / 1e6, 3)])
+    json.dump(out, open(f"dam_{i}.json", "w"), indent=1)
+    np.savez_compressed(f"dam_{i}_maps.npz", freq=freq.astype("f4"), reservoir=res)
+    fig, ax = plt.subplots(1, 2, figsize=(15, 6), gridspec_kw=dict(width_ratios=[1, 1.6]))
+    ax[0].imshow(freq, cmap="Blues", vmin=0, vmax=0.6); ax[0].contour(res, [0.5], colors="r", linewidths=0.8); ax[0].set_title(f"{name}: share of scenes with water")
+    s = out["series"]; ax[1].plot([np.datetime64(d) for d, _ in s], [a for _, a in s], "-o", ms=3); ax[1].set_ylabel("km² water"); ax[1].set_title(f"outline {out['outline_km2']} km², {len(s)} scenes")
+    fig.tight_layout(); fig.savefig(f"dam_{i}.png", dpi=80)
+    print(json.dumps(out)[:1500])
+
+if __name__ == "__main__":
+    run(int(sys.argv[2]))
