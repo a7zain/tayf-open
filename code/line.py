@@ -1,6 +1,9 @@
 """Case Study 08 (first pass): ground disturbance along NEOM's The Line corridor from Sentinel-2 L2A, 2019-2026.
 Author: Ahmed Zainaddin (Tayf).
-The corridor (34.80-36.30 E, 27.80-28.40 N) is split into five boxes, one per runner. Per box and year:
+A first pass over 34.80-36.30 E, 27.80-28.40 N found the earthworks along a straight line, lat = 31.0825 - 0.0845 * lon
+(28.14 N at 34.8 E to 28.03 N at 36.1 E). This pass follows that line from 34.45 E to 36.55 E in seven boxes 0.3 deg wide
+and 0.09 deg tall, one per runner, and counts change inside a band 2 km either side of the line. Base-year water
+(SWIR-1 below 0.05) is left out. Per box and year:
 median of up to six clearest summer scenes (May-August, cloud < 5%, image covering >= 75% of the box),
 read at 20 m. Summer only, so sun angle and mountain shadows are alike from year to year.
 Disturbed in year y: red (B04) or SWIR-1 (B11) differs by more than 20% from the 2020 base (before earthworks
@@ -11,7 +14,10 @@ from scipy import ndimage
 from rio_range import read
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
-SITES = {f"Line corridor {k + 1}": [round(34.80 + 0.3 * k, 2), 27.80, round(35.10 + 0.3 * k, 2), 28.40] for k in range(5)}
+LAT = lambda lon: 31.0825 - 0.0845 * lon
+SITES = {f"Line segment {k + 1}": [round(34.45 + 0.3 * k, 2), round(LAT(34.6 + 0.3 * k) - 0.045, 3),
+                                   round(34.75 + 0.3 * k, 2), round(LAT(34.6 + 0.3 * k) + 0.045, 3)] for k in range(7)}
+BAND = 0.018   # degrees of latitude, about 2 km
 YEARS = list(range(2019, 2027)); BASE = 2020
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
 
@@ -75,17 +81,24 @@ def run(i):
         if c is None: print(name, y, "too few scenes", flush=True); continue
         C[y] = c; print(name, y, c["dates"], flush=True)
     ys = sorted(C); px = 0.04   # ha per 20 m pixel
-    dist = {y: clean(changed(C[y], C[BASE])) for y in ys if y != BASE}
-    act = {y: clean(changed(C[y], C[ys[k - 1]])) for k, y in enumerate(ys) if k > 0}
+    H, W = C[BASE]["red"].shape
+    lon = bbox[0] + (bbox[2] - bbox[0]) * (np.arange(W) + 0.5) / W; lat = bbox[3] - (bbox[3] - bbox[1]) * (np.arange(H) + 0.5) / H
+    band = np.abs(lat[:, None] - LAT(lon)[None, :]) < BAND
+    land = ~(np.nan_to_num(C[BASE]["swir"], nan=1) < 0.05)
+    dist = {y: clean(changed(C[y], C[BASE]) & land) for y in ys if y != BASE}
+    act = {y: clean(changed(C[y], C[ys[k - 1]]) & land) for k, y in enumerate(ys) if k > 0}
     out = dict(site=name, bbox=bbox, tile=tile, base_year=BASE, pixel_m=20, years={})
     for y in ys:
-        out["years"][y] = dict(dates=C[y]["dates"], disturbed_km2=round(dist[y].sum() * px / 100, 2) if y in dist else None,
-                               active_km2=round(act[y].sum() * px / 100, 2) if y in act else None)
+        out["years"][y] = dict(dates=C[y]["dates"],
+                               band_disturbed_km2=round((dist[y] & band).sum() * px / 100, 2) if y in dist else None,
+                               band_active_km2=round((act[y] & band).sum() * px / 100, 2) if y in act else None,
+                               box_disturbed_km2=round(dist[y].sum() * px / 100, 2) if y in dist else None)
+    out["band_km2"] = round((band & land).sum() * px / 100, 2)
     slug = f"line_{i + 1}"
     json.dump(out, open(f"{slug}.json", "w"), indent=1)
-    np.savez_compressed(f"{slug}_maps.npz", **{f"rgb_{y}": C[y]["rgb"][::2, ::2] for y in ys},
+    np.savez_compressed(f"{slug}_maps.npz", band=band, land=land, **{f"rgb_{y}": C[y]["rgb"] for y in ys},
                         **{f"dist_{y}": dist[y] for y in dist}, **{f"act_{y}": act[y] for y in act})
-    fig, ax = plt.subplots(1, 3, figsize=(15, 11))
+    fig, ax = plt.subplots(3, 1, figsize=(14, 8))
     ax[0].imshow(C[BASE]["rgb"]); ax[0].set_title(f"{name}: {BASE}")
     ax[1].imshow(C[ys[-1]]["rgb"]); ax[1].set_title(f"{ys[-1]}")
     first = np.full(C[BASE]["red"].shape, np.nan)
