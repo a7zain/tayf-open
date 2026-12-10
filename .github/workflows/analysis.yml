@@ -107,7 +107,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [0, 1, 4]
+        site: [5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
