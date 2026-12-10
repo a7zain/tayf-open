@@ -1,0 +1,18 @@
+# New ground works in Riyadh and Dammam from Sentinel-2 (2018–2026)
+
+Ahmed Zainaddin · Tayf Open Data · release 0.3 · 10 December 2026
+
+**Finding.** Ground changed since summer 2018 by summer 2026: Riyadh (46.4–47.0°E, 24.4–25.2°N, 5,314 km² land counted) 317.8 km² (north of 24.8°N 177.5, south 140.2); Dammam, Khobar and Dhahran (49.95–50.25°E, 26.15–26.55°N, 949 km²) 99.1 km². New change since the previous summer, Riyadh: 29.6, 38.7, 31.9, 46.7, 53.1, 48.9, 97.3, 65.8 km² (2019 to 2026); Dammam: 14.7, 12.3, 18.6, 11.6, 12.1, 16.9, 21.6, 27.0 km².
+
+**Data.** Copernicus Sentinel-2 Level-2A via Earth Search (Element 84), read at 20 m. Tiles 38RPN (Riyadh), 39RVK (Dammam). Boxes in `data/urban-ground-works-boxes.csv`.
+
+**Steps.**
+1. Per summer (May–August) 2018–2026: median of up to six clearest dates (cloud < 5%) covering ≥ 75% of the box.
+2. Changed: red (B04) or SWIR-1 (B11) differs by > 20% (against summer 2018, or the previous summer).
+3. Excluded: NDVI > 0.3 in any summer; blue ≥ red in any summer; patches < 2 ha.
+
+**Limits.** Change is not buildings; reverted ground drops out; no pre-base noise year (≈0.2%/yr in open desert, Case Study 08); boxes do not cover whole metro areas; summer medians.
+
+**Files.** `data/urban-ground-works-2018-2026.csv` (summer, box, tile, changed_since_2018_km2, changed_since_previous_summer_km2, scene_dates). `data/urban-ground-works-boxes.csv`. Code: `code/urban.py` (job `urban-years`).
+
+**Cite.** Zainaddin, A. (2026). *Tayf Case Study 11: How fast Riyadh and Dammam are building: new ground works from space, 2018–2026.* Tayf. https://tayf.space/case-studies/riyadh-dammam-ground-works/. CC BY 4.0.

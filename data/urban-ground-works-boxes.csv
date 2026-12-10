@@ -1,0 +1,6 @@
+box,lon_min,lat_min,lon_max,lat_max,tile,land_counted_km2
+Riyadh 1,46.4,24.4,46.7,24.8,38RPN,1312.1
+Riyadh 2,46.7,24.4,47.0,24.8,38RPN,1304.8
+Riyadh 3,46.4,24.8,46.7,25.2,38RPN,1340.9
+Riyadh 4,46.7,24.8,47.0,25.2,38RPN,1356.2
+"Dammam, Khobar and Dhahran",49.95,26.15,50.25,26.55,39RVK,948.9
