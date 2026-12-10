@@ -1,11 +1,13 @@
 """Case Study 09 (first pass): water in Saudi dam reservoirs from Sentinel-2 L2A, 2017-2026.
 Author: Ahmed Zainaddin (Tayf).
 Per site: a wide box around the dam's approximate location. All scenes with cloud < 10% on the best tile,
-at most one per month (the clearest), read at 60 m. Water: MNDWI = (green - SWIR1) / (green + SWIR1) > 0.
+up to three per month (the clearest), read at 60 m. Water: MNDWI = (green - SWIR1) / (green + SWIR1) > 0.
 The reservoir is the largest group of pixels that are water in at least 5% of the scenes and does not touch
 the box edge (which drops the sea and rivers running out of the box). Its outline is grown by 120 m.
 For each scene whose valid pixels cover at least 90% of that outline, and where the scene classification
-(SCL) marks under 5% of the outline as cloud, cloud shadow or cirrus, the water area inside it is recorded.
+(SCL) marks under 5% of the outline as cloud, cloud shadow or cirrus, the water area inside it is recorded. Single scenes sometimes miss most of the water (MNDWI drops below 0
+over the whole reservoir for one date while the dates days before and after show it full), so each month's
+value is the largest of its usable scenes.
 Najran Valley Dam was in the first pass but its box held no reservoir, so it is left out.
 Usage: python dams.py site <i>"""
 import sys, json, time, collections, numpy as np, pystac_client
@@ -39,22 +41,20 @@ def run(i):
     for it in its: cov[it.properties.get("s2:mgrs_tile") or it.id.split("_")[1]].append(shp(it.geometry).intersection(B).area / B.area)
     tile = max(cov, key=lambda t: (round(np.median(cov[t]), 1), len(cov[t])))
     print(name, "tiles", {t: (round(float(np.median(c)), 2), len(c)) for t, c in cov.items()}, "->", tile, flush=True)
-    month = {}
+    month = collections.defaultdict(list); seen = set()
     for it in sorted([it for it in its if (it.properties.get("s2:mgrs_tile") or it.id.split("_")[1]) == tile], key=lambda i: i.properties["eo:cloud_cover"]):
-        k = it.datetime.strftime("%Y-%m")
-        if k not in month: month[k] = it
+        k = it.datetime.strftime("%Y-%m"); d = it.datetime.date()
+        if len(month[k]) < 3 and d not in seen: month[k].append(it); seen.add(d)
     W = int((bbox[2] - bbox[0]) * 111320 * np.cos(np.radians((bbox[1] + bbox[3]) / 2)) / PX); H = int((bbox[3] - bbox[1]) * 110570 / PX)
-    dates, M, V, CL, G, S, META = [], [], [], [], [], [], []
-    for k in sorted(month):
-        it = month[k]
+    dates, M, V, CL = [], [], [], []
+    for k, it in sorted(((k, it) for k in month for it in month[k]), key=lambda x: (x[0], x[1].datetime)):
         try:
             g = rd(it.assets["green"].href, bbox, (H, W)); s = rd(it.assets["swir16"].href, bbox, (H, W))
             scl = np.rint(rd(it.assets["scl"].href, bbox, (H, W)) * 1e4).astype(int)
         except Exception as e: print("skip", it.id, str(e)[:60], flush=True); continue
         v = (g > 0) & (s > 0)
         with np.errstate(invalid="ignore", divide="ignore"): w = v & ((g - s) / (g + s) > 0)
-        dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v); CL.append(np.isin(scl, [3, 8, 9, 10])); G.append(g); S.append(s)
-        META.append([it.properties.get("s2:processing_baseline"), it.properties.get("earthsearch:boa_offset_applied"), it.id])
+        dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v); CL.append(np.isin(scl, [3, 8, 9, 10]))
         print(k, round(w.sum() * PX * PX / 1e6, 2), flush=True)
     M = np.array(M); V = np.array(V)
     freq = M.sum(0) / np.maximum(V.sum(0), 1)
@@ -69,14 +69,17 @@ def run(i):
     out["reservoir_bbox"] = [round(bbox[0] + (xs.min()) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - (ys.max() + 1) * (bbox[3] - bbox[1]) / H, 4),
                              round(bbox[0] + (xs.max() + 1) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - ys.min() * (bbox[3] - bbox[1]) / H, 4)]
     out["outline_km2"] = round(res.sum() * PX * PX / 1e6, 2)
-    for d, w, v, cl, g, s, meta in zip(dates, M, V, CL, G, S, META):
+    best_m = {}
+    for d, w, v, cl in zip(dates, M, V, CL):
         if (v & res).sum() / res.sum() < 0.9 or (cl & res).sum() / res.sum() > 0.05: continue
-        out["series"].append([d, round((w & res).sum() * PX * PX / 1e6, 3), round(float(np.median(g[res])), 4), round(float(np.median(s[res])), 4), *meta])
+        a = round((w & res).sum() * PX * PX / 1e6, 3); out["scenes_used"] = out.get("scenes_used", []) + [[d, a]]
+        if a >= best_m.get(d[:7], [None, -1])[1]: best_m[d[:7]] = [d, a]
+    out["series"] = [best_m[k] for k in sorted(best_m)]
     json.dump(out, open(f"dam_{i}.json", "w"), indent=1)
     np.savez_compressed(f"dam_{i}_maps.npz", freq=freq.astype("f4"), reservoir=res)
     fig, ax = plt.subplots(1, 2, figsize=(15, 6), gridspec_kw=dict(width_ratios=[1, 1.6]))
     ax[0].imshow(freq, cmap="Blues", vmin=0, vmax=0.6); ax[0].contour(res, [0.5], colors="r", linewidths=0.8); ax[0].set_title(f"{name}: share of scenes with water")
-    s = out["series"]; ax[1].plot([np.datetime64(d) for d, _ in s], [a for _, a in s], "-o", ms=3); ax[1].set_ylabel("km² water"); ax[1].set_title(f"outline {out['outline_km2']} km², {len(s)} scenes")
+    s = out["series"]; ax[1].plot([np.datetime64(r[0]) for r in s], [r[1] for r in s], "-o", ms=3); ax[1].set_ylabel("km² water"); ax[1].set_title(f"outline {out['outline_km2']} km², {len(s)} scenes")
     fig.tight_layout(); fig.savefig(f"dam_{i}.png", dpi=80)
     print(json.dumps(out)[:1500])
 
