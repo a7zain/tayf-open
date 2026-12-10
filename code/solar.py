@@ -42,7 +42,7 @@ def composite(bbox, its, shape, n=6):
         if d in seen: continue
         try: s = rd(it.assets["swir16"].href, bbox, shape)
         except Exception as e: print("skip", it.id, str(e)[:60], flush=True); continue
-        if (s > 0).mean() < 0.9: continue
+        if (s > 0).mean() < 0.75: continue   # box may straddle a tile edge; uncovered pixels stay NaN
         try: nn = rd(it.assets["red"].href, bbox, shape)   # stored as N: red band (PV arrays darken the visible most)
         except Exception: continue
         seen.add(d); S.append(np.where(s > 0, s, np.nan)); N.append(np.where(nn > 0, nn, np.nan)); used.append(d.isoformat())
