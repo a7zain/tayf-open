@@ -7,13 +7,13 @@ on:
       job:
         description: "Which analysis to run"
         type: choice
-        options: [flare-test, flare-full, flare-monitor, flare-monitor-backfill, reclaim-years, solar-years, farms-years, line-years, dams-years, oasis-years, urban-years, redsea-build, mines-years, redsea-scout, redsea-change, redsea-years]
+        options: [flare-test, flare-full, flare-monitor, flare-monitor-backfill, reclaim-years, solar-years, farms-years, line-years, dams-years, oasis-years, urban-years, redsea-build, mines-years, west-years, redsea-scout, redsea-change, redsea-years]
         default: flare-test
 permissions:
   contents: write
 jobs:
   run:
-    if: inputs.job != 'redsea-years' && inputs.job != 'reclaim-years' && inputs.job != 'solar-years' && inputs.job != 'farms-years' && inputs.job != 'line-years' && inputs.job != 'dams-years' && inputs.job != 'oasis-years' && inputs.job != 'urban-years' && inputs.job != 'redsea-build' && inputs.job != 'mines-years'
+    if: inputs.job != 'redsea-years' && inputs.job != 'reclaim-years' && inputs.job != 'solar-years' && inputs.job != 'farms-years' && inputs.job != 'line-years' && inputs.job != 'dams-years' && inputs.job != 'oasis-years' && inputs.job != 'urban-years' && inputs.job != 'redsea-build' && inputs.job != 'mines-years' && inputs.job != 'west-years'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -341,3 +341,30 @@ jobs:
           git config user.name "tayf-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan "$B" && git rm -rqf . && git clean -fdxq && cp /tmp/out/* . 2>/dev/null || true
           git add -A && git commit -qm "Results: mines-years site ${{ matrix.site }} (run ${{ github.run_id }})" && git push -q origin "$B"
+
+  west-years:
+    # Jeddah, Makkah, Madinah new ground works 2018-2026, one site per runner.
+    if: inputs.job == 'west-years'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy rasterio fsspec aiohttp pystac-client matplotlib pillow shapely
+      - name: Farmland, site ${{ matrix.site }}
+        working-directory: code
+        run: python urban.py west ${{ matrix.site }}
+      - name: Save results to a results branch
+        if: always()
+        run: |
+          B="results/west-years-${{ github.run_id }}-${{ matrix.site }}"
+          mkdir -p /tmp/out && cp code/west_*.json code/west_*.png code/west_*_maps.npz /tmp/out/ 2>/dev/null || true
+          git config user.name "tayf-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$B" && git rm -rqf . && git clean -fdxq && cp /tmp/out/* . 2>/dev/null || true
+          git add -A && git commit -qm "Results: west-years site ${{ matrix.site }} (run ${{ github.run_id }})" && git push -q origin "$B"
