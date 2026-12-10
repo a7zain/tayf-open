@@ -62,7 +62,13 @@ def clean(m, min_px=500):
 def run(i):
     name, bbox = list(SITES.items())[i]
     by_year = {y: items(bbox, y) for y in YEARS}
-    tile = max(set().union(*[set(b) for b in by_year.values()]), key=lambda t: min(len(b.get(t, [])) for b in by_year.values()))
+    from shapely.geometry import shape as shp, box
+    B = box(*bbox); score = {}
+    for t in set().union(*[set(b) for b in by_year.values()]):   # best coverage of the box in its worst year, then most scenes
+        cov = [max([shp(i.geometry).intersection(B).area / B.area for i in b.get(t, [])] or [0]) for b in by_year.values()]
+        score[t] = (round(min(cov), 2), min(len(b.get(t, [])) for b in by_year.values()))
+    print("tiles", score, flush=True)
+    tile = max(score, key=score.get)
     shape = rd(by_year[YEARS[-1]][tile][0].assets["nir"].href, bbox).shape
     print(name, "tile", tile, "shape", shape, flush=True)
     C = {}
