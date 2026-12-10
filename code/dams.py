@@ -4,7 +4,9 @@ Per site: a wide box around the dam's approximate location. All scenes with clou
 at most one per month (the clearest), read at 60 m. Water: MNDWI = (green - SWIR1) / (green + SWIR1) > 0.
 The reservoir is the largest group of pixels that are water in at least 5% of the scenes and does not touch
 the box edge (which drops the sea and rivers running out of the box). Its outline is grown by 120 m.
-For each scene whose valid pixels cover at least 90% of that outline, the water area inside it is recorded.
+For each scene whose valid pixels cover at least 90% of that outline, and where the scene classification
+(SCL) marks under 5% of the outline as cloud, cloud shadow or cirrus, the water area inside it is recorded.
+Najran Valley Dam was in the first pass but its box held no reservoir, so it is left out.
 Usage: python dams.py site <i>"""
 import sys, json, time, collections, numpy as np, pystac_client
 from scipy import ndimage
@@ -16,7 +18,6 @@ SITES = {  # wide boxes, lon_min, lat_min, lon_max, lat_max
     "Baysh Dam":                  [42.55, 17.35, 43.05, 17.85],
     "Wadi Jazan Dam":             [42.60, 16.80, 43.10, 17.25],
     "Hali Dam":                   [41.30, 18.55, 41.80, 19.05],
-    "Najran Valley Dam":          [43.85, 17.35, 44.30, 17.75],
     "Rabigh Dam":                 [39.20, 22.70, 39.65, 23.10],
 }
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
@@ -43,14 +44,16 @@ def run(i):
         k = it.datetime.strftime("%Y-%m")
         if k not in month: month[k] = it
     W = int((bbox[2] - bbox[0]) * 111320 * np.cos(np.radians((bbox[1] + bbox[3]) / 2)) / PX); H = int((bbox[3] - bbox[1]) * 110570 / PX)
-    dates, M, V = [], [], []
+    dates, M, V, CL = [], [], [], []
     for k in sorted(month):
         it = month[k]
-        try: g = rd(it.assets["green"].href, bbox, (H, W)); s = rd(it.assets["swir16"].href, bbox, (H, W))
+        try:
+            g = rd(it.assets["green"].href, bbox, (H, W)); s = rd(it.assets["swir16"].href, bbox, (H, W))
+            scl = np.rint(rd(it.assets["scl"].href, bbox, (H, W)) * 1e4).astype(int)
         except Exception as e: print("skip", it.id, str(e)[:60], flush=True); continue
         v = (g > 0) & (s > 0)
         with np.errstate(invalid="ignore", divide="ignore"): w = v & ((g - s) / (g + s) > 0)
-        dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v)
+        dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v); CL.append(np.isin(scl, [3, 8, 9, 10]))
         print(k, round(w.sum() * PX * PX / 1e6, 2), flush=True)
     M = np.array(M); V = np.array(V)
     freq = M.sum(0) / np.maximum(V.sum(0), 1)
@@ -65,8 +68,8 @@ def run(i):
     out["reservoir_bbox"] = [round(bbox[0] + (xs.min()) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - (ys.max() + 1) * (bbox[3] - bbox[1]) / H, 4),
                              round(bbox[0] + (xs.max() + 1) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - ys.min() * (bbox[3] - bbox[1]) / H, 4)]
     out["outline_km2"] = round(res.sum() * PX * PX / 1e6, 2)
-    for d, w, v in zip(dates, M, V):
-        if (v & res).sum() / res.sum() < 0.9: continue
+    for d, w, v, cl in zip(dates, M, V, CL):
+        if (v & res).sum() / res.sum() < 0.9 or (cl & res).sum() / res.sum() > 0.05: continue
         out["series"].append([d, round((w & res).sum() * PX * PX / 1e6, 3)])
     json.dump(out, open(f"dam_{i}.json", "w"), indent=1)
     np.savez_compressed(f"dam_{i}_maps.npz", freq=freq.astype("f4"), reservoir=res)
