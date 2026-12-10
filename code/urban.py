@@ -24,6 +24,9 @@ if len(sys.argv) > 1 and sys.argv[1] == "mines":    # Case Study 12: phosphate m
 if len(sys.argv) > 1 and sys.argv[1] == "west":     # Case Study 11 extension: Jeddah, Makkah, Madinah
     SITES = {"Jeddah north": [39.08, 21.60, 39.38, 21.90], "Jeddah south": [39.08, 21.30, 39.38, 21.60],
              "Makkah": [39.70, 21.30, 40.00, 21.55], "Madinah": [39.45, 24.35, 39.75, 24.60]}
+if len(sys.argv) > 1 and sys.argv[1] == "industry":  # Case Study 12: industrial and economic cities
+    SITES = {"Jubail Industrial City": [49.45, 26.85, 49.80, 27.15], "Yanbu Industrial City": [38.00, 23.80, 38.40, 24.15],
+             "Ras Al-Khair": [49.05, 27.35, 49.40, 27.65], "King Abdullah Economic City": [38.95, 22.30, 39.25, 22.60]}
 YEARS = list(range(2018, 2027)); BASE = 2018
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
 
@@ -103,7 +106,7 @@ def run(i):
                                new_change_km2=round(act[y].sum() * px / 100, 2) if y in act else None,
                                green_km2=round(clean(np.nan_to_num(C[y]["ndvi"]) > 0.3).sum() * px / 100, 2))
     out["land_km2"] = round(land.sum() * px / 100, 1)
-    slug = f"{dict(redsea='rsg', mines='mine', west='west').get(sys.argv[1], 'urban')}_{i + 1}"
+    slug = f"{dict(redsea='rsg', mines='mine', west='west', industry='ind').get(sys.argv[1], 'urban')}_{i + 1}"
     json.dump(out, open(f"{slug}.json", "w"), indent=1)
     np.savez_compressed(f"{slug}_maps.npz", land=land, **{f"rgb_{y}": C[y]["rgb"] for y in ys}, **{f"green_{y}": np.nan_to_num(C[y]["ndvi"]) > 0.3 for y in ys},
                         **{f"dist_{y}": dist[y] for y in dist}, **{f"act_{y}": act[y] for y in act})
