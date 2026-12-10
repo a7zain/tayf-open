@@ -1,12 +1,12 @@
 """Case Study 09 (first pass): water in Saudi dam reservoirs from Sentinel-2 L2A, 2017-2026.
 Author: Ahmed Zainaddin (Tayf).
 Per site: a wide box around the dam's approximate location. All scenes with cloud < 10% on the best tile,
-up to three per month (the clearest), read at 60 m. Water: MNDWI = (green - SWIR1) / (green + SWIR1) > 0.
+up to three per month (the clearest), read at 60 m. Water: MNDWI = (green - SWIR1) / (green + SWIR1) > 0, or SWIR1 below 0.06. The second test catches very muddy
+flood water, which is bright in green but still dark in SWIR1 and can fail MNDWI.
 The reservoir is the largest group of pixels that are water in at least 5% of the scenes and does not touch
 the box edge (which drops the sea and rivers running out of the box). Its outline is grown by 120 m.
 For each scene whose valid pixels cover at least 90% of that outline, and where the scene classification
-(SCL) marks under 5% of the outline as cloud, cloud shadow or cirrus, the water area inside it is recorded. Single scenes sometimes miss most of the water (MNDWI drops below 0
-over the whole reservoir for one date while the dates days before and after show it full), so each month's
+(SCL) marks under 5% of the outline as cloud, cloud shadow or cirrus, the water area inside it is recorded. Single scenes sometimes miss most of the water, so each month's
 value is the largest of its usable scenes.
 Najran Valley Dam was in the first pass but its box held no reservoir, so it is left out.
 Usage: python dams.py site <i>"""
@@ -53,7 +53,7 @@ def run(i):
             scl = np.rint(rd(it.assets["scl"].href, bbox, (H, W)) * 1e4).astype(int)
         except Exception as e: print("skip", it.id, str(e)[:60], flush=True); continue
         v = (g > 0) & (s > 0)
-        with np.errstate(invalid="ignore", divide="ignore"): w = v & ((g - s) / (g + s) > 0)
+        with np.errstate(invalid="ignore", divide="ignore"): w = v & (((g - s) / (g + s) > 0) | (s < 0.06))
         dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v); CL.append(np.isin(scl, [3, 8, 9, 10]))
         print(k, round(w.sum() * PX * PX / 1e6, 2), flush=True)
     M = np.array(M); V = np.array(V)
