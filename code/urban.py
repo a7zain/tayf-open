@@ -7,7 +7,7 @@ to six clearest scenes, read at 20 m. Changed: red (B04) or SWIR-1 (B11) differs
 farms and parks switching on and off do not count; water (blue >= red) is left out too. Patches under 2 ha
 are dropped.
 Also records the green area each summer (NDVI > 0.3, patches of at least 2 ha), used for the Green Riyadh check.
-Usage: python urban.py site <i>"""
+Usage: python urban.py site <i>  (or: python urban.py redsea <i>)"""
 import sys, json, time, collections, numpy as np, pystac_client
 from scipy import ndimage
 from rio_range import read
@@ -17,6 +17,8 @@ SITES = {}
 for k, (x0, y0) in enumerate([(46.40, 24.40), (46.70, 24.40), (46.40, 24.80), (46.70, 24.80)]):
     SITES[f"Riyadh {k + 1}"] = [x0, y0, round(x0 + 0.3, 2), round(y0 + 0.4, 2)]
 SITES["Dammam, Khobar and Dhahran"] = [49.95, 26.15, 50.25, 26.55]
+if len(sys.argv) > 1 and sys.argv[1] == "redsea":   # Case Study 12: Red Sea Global destination, around Red Sea International Airport
+    SITES = {"Red Sea coast west": [36.70, 25.30, 36.95, 25.85], "Red Sea coast east": [36.95, 25.30, 37.20, 25.85]}
 YEARS = list(range(2018, 2027)); BASE = 2018
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
 
@@ -96,7 +98,7 @@ def run(i):
                                new_change_km2=round(act[y].sum() * px / 100, 2) if y in act else None,
                                green_km2=round(clean(np.nan_to_num(C[y]["ndvi"]) > 0.3).sum() * px / 100, 2))
     out["land_km2"] = round(land.sum() * px / 100, 1)
-    slug = f"urban_{i + 1}"
+    slug = f"{'rsg' if sys.argv[1] == 'redsea' else 'urban'}_{i + 1}"
     json.dump(out, open(f"{slug}.json", "w"), indent=1)
     np.savez_compressed(f"{slug}_maps.npz", land=land, **{f"rgb_{y}": C[y]["rgb"] for y in ys}, **{f"green_{y}": np.nan_to_num(C[y]["ndvi"]) > 0.3 for y in ys},
                         **{f"dist_{y}": dist[y] for y in dist}, **{f"act_{y}": act[y] for y in act})
