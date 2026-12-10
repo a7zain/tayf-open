@@ -19,7 +19,7 @@ SITES = {  # lon_min, lat_min, lon_max, lat_max
     "Jeddah waterfront":            [39.05, 21.45, 39.20, 21.68],
     "Ras Al-Khair":                 [49.10, 27.42, 49.32, 27.60],
     "Dammam and Al Khobar waterfront": [50.05, 26.28, 50.25, 26.48],
-    "Jubail Industrial City coast":   [49.55, 26.95, 49.80, 27.15],
+    "Jubail Industrial City coast":   [49.55, 26.90, 49.78, 27.06],
 }
 YEARS = list(range(2017, 2027))
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
