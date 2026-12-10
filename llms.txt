@@ -21,6 +21,7 @@ Key facts (release 0.3, 9 December 2026):
 - [Irrigated farmland by year, 2017-2026 (CSV)](data/desert-farms-2017-2026.csv): cropped area under centre pivots at Al Jouf, Tabuk, Wadi Ad-Dawasir
 - [The Line earthworks by summer, 2019-2026 (CSV)](data/the-line-earthworks-2019-2026.csv): changed ground within 2 km of NEOM's The Line, by segment
 - [Dam reservoir water surface by month, 2017-2026 (CSV)](data/dam-reservoirs-monthly-2017-2026.csv): Bisha, Hali, Rabigh, Baysh, Wadi Jazan
+- [Palm oasis green cover by year, 2017-2026 (CSV)](data/palm-oases-2017-2026.csv): Al-Ahsa, Qatif, AlUla
 - [Yanbu port surface anomaly, 2022 (CSV)](data/yanbu-port-2022-surface-anomaly.csv)
 - [Tarut Bay shore vegetation (mangroves), 2019-2026 (CSV)](data/tarut-bay-shore-vegetation-2019-2026.csv): area by year and shore, green and dense canopy
 - [Red Sea shore vegetation (mangroves), six sites, 2019-2026 (CSV)](data/red-sea-shore-vegetation-2019-2026.csv): area by year and site, with scene dates
@@ -36,6 +37,7 @@ Key facts (release 0.3, 9 December 2026):
 - [Case Study 07: Saudi desert farms from space, 2017–2026](https://tayf.space/case-studies/desert-farms/)
 - [Case Study 08: The Line from space: NEOM's earthworks, 2019–2026](https://tayf.space/case-studies/the-line-earthworks/)
 - [Case Study 09: Water in Saudi dam reservoirs from space, 2017–2026](https://tayf.space/case-studies/dam-reservoirs/)
+- [Case Study 10: Saudi palm oases from space, 2017–2026](https://tayf.space/case-studies/palm-oases/)
 
 ## Methods
 - [Gas flare detection with Sentinel-2 SWIR](methods/flare-detection.md)
@@ -47,6 +49,7 @@ Key facts (release 0.3, 9 December 2026):
 - [Irrigated farmland from Sentinel-2 NDVI](methods/desert-farms.md)
 - [The Line earthworks from Sentinel-2](methods/the-line-earthworks.md)
 - [Dam reservoir water surface from Sentinel-2](methods/dam-reservoirs.md)
+- [Palm oasis green cover from Sentinel-2 NDVI](methods/palm-oases.md)
 
 ## Optional
 - [Citation](CITATION.cff)
