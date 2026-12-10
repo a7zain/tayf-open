@@ -14,8 +14,8 @@ Ahmed Zainaddin · Tayf Open Data · release 0.3 · 10 December 2026
 5. Keep only changes within 1 km of the base sea, in pixels seen at least twice in every year, in patches of at least 0.5 ha.
 6. The yearly series compares each single year with the base, so it moves with the tide; the headline uses step 4.
 
-**Limits.** NDWI alone separates water and land, so on shallow bright sand the tide can flip pixels. Each site is one box of about 20 km; reclamation outside it is not counted. Reclamation before 2017 is part of the base. The Jubail Industrial City coast was planned as a sixth site but failed to process. No survey or developer maps were used to check the figures.
+**Limits.** NDWI alone separates water and land, so on shallow bright sand the tide can flip pixels. Each site is one box of about 20 km; reclamation outside it is not counted. Reclamation before 2017 is part of the base. Jubail city coast (39RUK, 49.55–49.78°E, 26.90–27.06°N): 0.75 km² sea to land, mostly a new pier platform in 2019–20 at the box's northern edge. No survey or developer maps were used to check the figures.
 
 **Files.** `data/coastal-change-2017-2026.csv` (year, site, tile, sea_to_land_km2, land_to_sea_km2, scene_dates). `data/coastal-change-sites-2017-2026.csv` (site box, tile, period, totals). Code: `code/reclaim.py`, run by `.github/workflows/analysis.yml` (job `reclaim-years`).
 
-**Cite.** Zainaddin, A. (2026). *Tayf Case Study 05: Land from the sea: five Saudi coastal projects, 2017–2026.* Tayf. https://tayf.space/case-studies/coastal-reclamation/. CC BY 4.0.
+**Cite.** Zainaddin, A. (2026). *Tayf Case Study 05: Land from the sea: six Saudi coastal sites, 2017–2026.* Tayf. https://tayf.space/case-studies/coastal-reclamation/. CC BY 4.0.
