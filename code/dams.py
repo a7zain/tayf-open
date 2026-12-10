@@ -44,7 +44,7 @@ def run(i):
         k = it.datetime.strftime("%Y-%m")
         if k not in month: month[k] = it
     W = int((bbox[2] - bbox[0]) * 111320 * np.cos(np.radians((bbox[1] + bbox[3]) / 2)) / PX); H = int((bbox[3] - bbox[1]) * 110570 / PX)
-    dates, M, V, CL = [], [], [], []
+    dates, M, V, CL, G, S, META = [], [], [], [], [], [], []
     for k in sorted(month):
         it = month[k]
         try:
@@ -53,7 +53,8 @@ def run(i):
         except Exception as e: print("skip", it.id, str(e)[:60], flush=True); continue
         v = (g > 0) & (s > 0)
         with np.errstate(invalid="ignore", divide="ignore"): w = v & ((g - s) / (g + s) > 0)
-        dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v); CL.append(np.isin(scl, [3, 8, 9, 10]))
+        dates.append(it.datetime.date().isoformat()); M.append(w); V.append(v); CL.append(np.isin(scl, [3, 8, 9, 10])); G.append(g); S.append(s)
+        META.append([it.properties.get("s2:processing_baseline"), it.properties.get("earthsearch:boa_offset_applied"), it.id])
         print(k, round(w.sum() * PX * PX / 1e6, 2), flush=True)
     M = np.array(M); V = np.array(V)
     freq = M.sum(0) / np.maximum(V.sum(0), 1)
@@ -68,9 +69,9 @@ def run(i):
     out["reservoir_bbox"] = [round(bbox[0] + (xs.min()) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - (ys.max() + 1) * (bbox[3] - bbox[1]) / H, 4),
                              round(bbox[0] + (xs.max() + 1) * (bbox[2] - bbox[0]) / W, 4), round(bbox[3] - ys.min() * (bbox[3] - bbox[1]) / H, 4)]
     out["outline_km2"] = round(res.sum() * PX * PX / 1e6, 2)
-    for d, w, v, cl in zip(dates, M, V, CL):
+    for d, w, v, cl, g, s, meta in zip(dates, M, V, CL, G, S, META):
         if (v & res).sum() / res.sum() < 0.9 or (cl & res).sum() / res.sum() > 0.05: continue
-        out["series"].append([d, round((w & res).sum() * PX * PX / 1e6, 3)])
+        out["series"].append([d, round((w & res).sum() * PX * PX / 1e6, 3), round(float(np.median(g[res])), 4), round(float(np.median(s[res])), 4), *meta])
     json.dump(out, open(f"dam_{i}.json", "w"), indent=1)
     np.savez_compressed(f"dam_{i}_maps.npz", freq=freq.astype("f4"), reservoir=res)
     fig, ax = plt.subplots(1, 2, figsize=(15, 6), gridspec_kw=dict(width_ratios=[1, 1.6]))
