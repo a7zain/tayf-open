@@ -47,7 +47,7 @@ def items(bbox, y):
                           query={"eo:cloud_cover": {"lt": 5}}, max_items=400).items())
     by = collections.defaultdict(list)
     for i in its:
-        if i.assets["nir"].href.startswith("http"): by[i.properties.get("s2:mgrs_tile") or i.id.split("_")[1]].append(i)
+        if "nir" in i.assets and i.assets["nir"].href.startswith("http"): by[i.properties.get("s2:mgrs_tile") or i.id.split("_")[1]].append(i)
     return by
 
 def choose_tile(bbox, by_year):
