@@ -25,9 +25,14 @@ OASES = {  # old palm oases around towns
     "AlUla oasis":     [37.80, 26.50, 38.02, 26.80],
     "Madinah palm groves": [39.50, 24.35, 39.75, 24.60],
 }
+QASSIM = {  # Case Study 07 extension: Qassim, the largest farming region
+    "Qassim west (Buraydah and Unaizah)": [43.55, 26.05, 43.95, 26.40],
+    "Qassim east (Al Bukayriyah side)":   [44.05, 26.15, 44.45, 26.50],
+}
 MODE = sys.argv[1] if len(sys.argv) > 1 else "site"
+if MODE == "qassim": SITES = QASSIM
 if MODE == "oasis": SITES = OASES
-PRE = "oa" if MODE == "oasis" else "fm"
+PRE = dict(oasis="oa", qassim="qa").get(MODE, "fm")
 YEARS = list(range(2017, 2027))
 cat = pystac_client.Client.open("https://earth-search.aws.element84.com/v1")
 
