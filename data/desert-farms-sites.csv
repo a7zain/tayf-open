@@ -1,0 +1,4 @@
+site,lon_min,lat_min,lon_max,lat_max,tile,cropped_km2_2017_18,cropped_km2_2025_26,change_pct,abandoned_km2,new_km2,kept_km2
+Al Jouf (Tabarjal and Basita),38.05,30.3,38.45,30.62,37RDP,210.3,134.9,-36,80.7,24.98,119.6
+Tabuk,36.45,28.45,36.85,28.75,37RBM,76.5,65.4,-15,17.01,11.56,57.35
+Wadi Ad-Dawasir,44.7,20.25,45.1,20.6,38QMH,340.2,288.3,-15,74.66,33.78,264.67
