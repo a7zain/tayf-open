@@ -1,0 +1,6 @@
+dam,capacity_million_m3,search_lon_min,search_lat_min,search_lon_max,search_lat_max,tile,reservoir_lon_min,reservoir_lat_min,reservoir_lon_max,reservoir_lat_max,outline_km2,months,max_water_km2,median_2017_2020_km2,median_2026_km2
+"King Fahd Dam, Bisha",325,42.4,19.45,42.85,19.9,38QKG,42.4321,19.5998,42.5048,19.6997,12.46,118,6.941,5.54,6.01
+Hali Dam,250,41.3,18.55,41.8,19.05,37QGA,41.5648,18.7547,41.6633,18.8073,14.97,110,9.691,7.51,5.99
+Rabigh Dam,220,39.2,22.7,39.65,23.1,37QEF,39.375,22.8123,39.4423,22.8634,9.49,114,5.609,2.3,3.17
+Baysh Dam,193,42.55,17.35,43.05,17.85,38QKE,42.6479,17.6508,42.692,17.7213,7.47,117,4.493,3.41,1.68
+Wadi Jazan Dam,51,42.6,16.8,43.1,17.25,38QKD,42.9557,17.041,42.9935,17.0806,6.15,80,3.992,3.49,1.99
